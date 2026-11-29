@@ -246,6 +246,56 @@
         </div>
     </div>
 
+    <!-- Add Stock Modal -->
+    <div id="add-stock-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                <h3 class="text-base font-bold text-slate-900">Add Stock</h3>
+                <button onclick="closeAddStockModal()" class="text-slate-400 hover:text-slate-600" aria-label="Close add stock dialog">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label for="add-stock-symbol" class="block font-medium text-slate-700 mb-1">Ticker Symbol</label>
+                    <input type="text" id="add-stock-symbol" maxlength="10" placeholder="AAPL" class="w-full px-3 py-2 border border-slate-200 rounded-lg uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="add-stock-name" class="block font-medium text-slate-700 mb-1">Company Name</label>
+                    <input type="text" id="add-stock-name" placeholder="Apple Inc." class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200">
+                <button onclick="closeAddStockModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                <button onclick="saveAddStockModal()" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Add Stock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- n8n Workflow Guide Modal -->
+    <div id="backend-guide-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                <h3 class="text-base font-bold text-slate-900">n8n Workflow Guide</h3>
+                <button onclick="closeBackendGuideModal()" class="text-slate-400 hover:text-slate-600" aria-label="Close workflow guide">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="text-sm text-slate-600 space-y-3">
+                <p>Configure a production n8n webhook that accepts <code class="bg-slate-100 px-1 rounded">stock_ticker</code> and <code class="bg-slate-100 px-1 rounded">chatInput</code>, then returns JSON containing <code class="bg-slate-100 px-1 rounded">output</code> or <code class="bg-slate-100 px-1 rounded">text</code>.</p>
+                <ol class="list-decimal pl-5 space-y-1">
+                    <li>Create a Webhook node and enable the POST method.</li>
+                    <li>Add Technical &amp; Fundamental Analysis agents.</li>
+                    <li>Merge the agent results in an Equity Research Director agent.</li>
+                    <li>Return the final report in JSON and set the URL in API Settings.</li>
+                </ol>
+            </div>
+            <div class="flex justify-end pt-3 border-t border-slate-200">
+                <button onclick="closeBackendGuideModal()" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Got it</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Script Block with Dynamic Market Indicator Engine -->
     <script>
         const DEFAULT_FMP_KEY = 'ZTlIBfGhmFHn9qTl1PpX5feydrIwcIXq';
@@ -769,9 +819,37 @@
             showToast('Settings saved successfully');
         }
 
-        function openAddStockModal() { document.getElementById('add-stock-modal').classList.remove('hidden'); }
+        function openAddStockModal() {
+            document.getElementById('add-stock-symbol').value = '';
+            document.getElementById('add-stock-name').value = '';
+            document.getElementById('add-stock-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
         function closeAddStockModal() { document.getElementById('add-stock-modal').classList.add('hidden'); }
-        function openBackendGuideModal() { document.getElementById('backend-guide-modal').classList.remove('hidden'); }
+        function saveAddStockModal() {
+            const symbolInput = document.getElementById('add-stock-symbol');
+            const nameInput = document.getElementById('add-stock-name');
+            const symbol = symbolInput.value.trim().toUpperCase();
+            const name = nameInput.value.trim();
+            if (!symbol) {
+                showToast('Enter a ticker symbol', 'info');
+                symbolInput.focus();
+                return;
+            }
+            if (!allStocks.some(stock => stock.symbol === symbol)) {
+                allStocks.push({ symbol, name: name || symbol });
+                saveLocalStorage();
+                renderStockList();
+                showToast(`${symbol} added to available stocks`);
+            } else {
+                showToast(`${symbol} is already in the stock list`, 'info');
+            }
+            closeAddStockModal();
+        }
+        function openBackendGuideModal() {
+            document.getElementById('backend-guide-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
         function closeBackendGuideModal() { document.getElementById('backend-guide-modal').classList.add('hidden'); }
     </script>
 </body>

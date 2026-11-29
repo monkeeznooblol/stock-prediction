@@ -1,0 +1,11 @@
+[
+  {
+    "symbol": "AAPL",
+    "companyName": "Apple Inc.",
+    "sector": "Technology",
+    "industry": "Consumer Electronics",
+    "mktCap": 3420000000000,
+    "yearHigh": 260.10,
+    "yearLow": 164.08
+  }
+]

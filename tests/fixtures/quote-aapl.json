@@ -1,0 +1,12 @@
+[
+  {
+    "symbol": "AAPL",
+    "price": 227.16,
+    "change": 2.31,
+    "changesPercentage": 1.03,
+    "marketCap": 3420000000000,
+    "yearHigh": 260.10,
+    "yearLow": 164.08,
+    "exchange": "NASDAQ"
+  }
+]

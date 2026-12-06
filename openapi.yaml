@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: Stock Prediction Serverless API
+  version: 1.0.0
+servers:
+  - url: /
+paths:
+  /api/health:
+    get:
+      responses:
+        '200':
+          description: Service healthy
+  /api/market/{ticker}:
+    get:
+      parameters:
+        - name: ticker
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200': { description: Combined market data }
+        '400': { description: Invalid ticker }
+        '502': { description: FMP provider failure }
+  /api/historical/{ticker}:
+    get:
+      parameters:
+        - name: ticker
+          in: path
+          required: true
+          schema: { type: string }
+        - name: days
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 365, default: 30 }
+      responses:
+        '200': { description: Latest-first historical prices }
+  /api/financials/{ticker}:
+    get:
+      parameters:
+        - name: ticker
+          in: path
+          required: true
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 5 }
+      responses:
+        '200': { description: Aggregated financial statements }
+  /api/analyze:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stock_ticker]
+              properties:
+                stock_ticker: { type: string }
+                chatInput: { type: string }
+      responses:
+        '200': { description: Investment analysis }
+        '400': { description: Invalid request }
+        '502': { description: Provider failure }

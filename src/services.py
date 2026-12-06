@@ -2,7 +2,10 @@ import asyncio
 import json
 from urllib.parse import urlencode
 
-from .analysis import fundamental_analysis, technical_analysis
+try:
+    from .analysis import fundamental_analysis, technical_analysis
+except ImportError:
+    from analysis import fundamental_analysis, technical_analysis
 
 FMP_BASE = "https://financialmodelingprep.com/stable"
 

@@ -17,7 +17,10 @@ def allowed_origins(env=None):
         try:
             raw = str(env.ALLOWED_ORIGINS)
         except Exception:
-            raw = ""
+            try:
+                raw = str(env.get("ALLOWED_ORIGINS", ""))
+            except Exception:
+                raw = ""
     if not raw:
         raw = os.getenv("ALLOWED_ORIGINS", "")
     return {item.strip().rstrip("/") for item in raw.split(",") if item.strip()}

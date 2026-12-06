@@ -1,0 +1,7 @@
+name = "stock-prediction-api"
+main = "src/worker.py"
+compatibility_date = "2026-12-06"
+compatibility_flags = ["python_workers"]
+
+[vars]
+ALLOWED_ORIGINS = "https://stock-prediction-henna.vercel.app,https://monkeeznooblol.github.io"

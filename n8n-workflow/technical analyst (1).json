@@ -1,0 +1,285 @@
+{
+  "name": "technical analyst",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://financialmodelingprep.com/stable/income-statement",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "symbol",
+              "value": "={{ $json.stock_ticker }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        352,
+        0
+      ],
+      "id": "0b792ee2-ec6f-4534-8c30-8d3ab3f8b558",
+      "name": "Income Statement",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "fdop9AQCX9JSejjF",
+          "name": "Query Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://financialmodelingprep.com/stable/balance-sheet-statement",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "symbol",
+              "value": "={{ $json.stock_ticker }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        352,
+        192
+      ],
+      "id": "efe6c198-99ba-4bad-b738-5c4b3ee8ac1a",
+      "name": "Balance Sheet",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "fdop9AQCX9JSejjF",
+          "name": "Query Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://financialmodelingprep.com/stable/cash-flow-statement",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "symbol",
+              "value": "={{ $json.stock_ticker }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        352,
+        416
+      ],
+      "id": "67ade1c7-4124-41bd-a6b2-dbcc407b9d9b",
+      "name": "Cash Flow Statements",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "fdop9AQCX9JSejjF",
+          "name": "Query Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "stock_ticker"
+            }
+          ]
+        }
+      },
+      "id": "aa0b22c7-f71d-474c-b473-ab1fbcc81328",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        0,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "income_statement",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        560,
+        0
+      ],
+      "id": "54d83319-14bd-414f-b20d-8b15c259dea4",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "balance_sheet",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        560,
+        192
+      ],
+      "id": "2dba537a-7c55-40f7-a5e2-4c68d742c315",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "cash_flow_statements",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        560,
+        416
+      ],
+      "id": "b7cf8b07-bb90-495c-9ec4-0b56b636624c",
+      "name": "Aggregate2"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        912,
+        176
+      ],
+      "id": "39f403b8-d08a-45f5-bbd1-19cb39db7d44",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {
+    "Start": [
+      {
+        "json": {
+          "stock_ticker": "AAPL"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Income Statement",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Balance Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cash Flow Statements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Income Statement": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Balance Sheet": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cash Flow Statements": {
+      "main": [
+        [
+          {
+            "node": "Aggregate2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Aggregate2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b380b6b9-57a6-4ebb-8fda-b9ea5f095523",
+  "meta": {
+    "instanceId": "e9f2b59bbe4b7dcc731203ab1b3286bddf65f5587ccf09b111d590774ade52d0"
+  },
+  "nodeGroups": [],
+  "id": "ftVbNeES5oVZ4UCQ",
+  "tags": []
+}

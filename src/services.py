@@ -125,27 +125,33 @@ async def build_analysis(ticker, historical, balance_sheet, cash_flow, provider=
     }
 
 
-async def openai_analysis(api_key, model, ticker, prompt, fetch_json=js_fetch_json):
+async def gemini_analysis(api_key, model, ticker, prompt, fetch_json=js_fetch_json):
     if not api_key:
         return None
-    url = "https://api.openai.com/v1/chat/completions"
+    model_name = model or "gemini-flash-latest"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
     body = json.dumps({
-        "model": model,
-        "messages": [
-            {"role": "system", "content": "Analyze US stocks. Start with buy, sell, or neutral. Do not provide HTML."},
-            {"role": "user", "content": prompt or f"Please analyze {ticker}"},
-        ],
-        "temperature": 0,
+        "systemInstruction": {
+            "parts": [{
+                "text": "Analyze US stocks. Start with buy, sell, or neutral. Do not provide HTML."
+            }]
+        },
+        "contents": [{
+            "role": "user",
+            "parts": [{"text": prompt or f"Please analyze {ticker}"}],
+        }],
+        "generationConfig": {"temperature": 0},
     })
     try:
         data = await fetch_json(url, {
-            "Authorization": f"Bearer {api_key}",
+            "x-goog-api-key": api_key,
             "Content-Type": "application/json",
         }, "POST", body)
     except ProviderError:
         return None
-    choices = data.get("choices") if isinstance(data, dict) else None
-    if not choices:
+    candidates = data.get("candidates") if isinstance(data, dict) else None
+    if not candidates:
         return None
-    content = choices[0].get("message", {}).get("content", "")
-    return content if isinstance(content, str) else None
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(part.get("text", "") for part in parts if isinstance(part, dict))
+    return text.strip() or None

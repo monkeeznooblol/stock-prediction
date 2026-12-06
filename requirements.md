@@ -54,7 +54,7 @@ This file is the source of truth for implementation decisions and acceptance. Ev
 
 ## Security and Reliability
 - CORS must be allowlisted to configured dashboard origins; wildcard CORS is prohibited in production.
-- FMP, OpenAI, or n8n credentials are Cloudflare secrets, never environment fallbacks committed to Git.
+- FMP or Gemini credentials are Cloudflare secrets, never environment fallbacks committed to Git.
 - Validate and normalize all user-controlled ticker and limit values.
 - Enforce upstream request timeouts and provider response size/time limits where supported.
 - Add cache-control and JSON content type headers to API responses.
@@ -65,7 +65,7 @@ This file is the source of truth for implementation decisions and acceptance. Ev
 - The primary runtime is Cloudflare Workers with the Python compatibility runtime.
 - Deploy with Wrangler using `wrangler.toml`.
 - Required secret: `FMP_API_KEY`.
-- Optional secrets: `OPENAI_API_KEY`, `OPENAI_MODEL`.
+- Optional secrets: `GEMINI_API_KEY`, `GEMINI_MODEL` (defaults to `gemini-flash-latest`).
 - Optional binding: `MARKET_CACHE` KV namespace.
 - GitHub Actions must validate tests and deployment configuration before production deployment.
 - Production deployment must require an explicit GitHub environment approval.

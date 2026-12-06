@@ -18,7 +18,7 @@ npm test
 ```sh
 npx wrangler login
 npx wrangler secret put FMP_API_KEY
-npx wrangler secret put OPENAI_API_KEY
+npx wrangler secret put GEMINI_API_KEY
 npx wrangler deploy
 ```
 

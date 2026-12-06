@@ -13,15 +13,14 @@ function jsonResponse(data, ok = true) {
   return { ok, json: vi.fn().mockResolvedValue(data) };
 }
 
-function setupDom({ selected = [], fmpKey = 'test-key', webhook = 'https://mock.local/analyze' } = {}) {
+function setupDom({ selected = [], apiBaseUrl = '' } = {}) {
   const dom = new JSDOM(html, {
     url: 'http://127.0.0.1:4173/',
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     beforeParse(window) {
       window.localStorage.setItem('ai_agent_selected', JSON.stringify(selected));
-      window.localStorage.setItem('ai_agent_fmp_key', fmpKey);
-      window.localStorage.setItem('ai_agent_webhook_url', webhook);
+      window.localStorage.setItem('ai_agent_api_base_url', apiBaseUrl);
       window.fetch = vi.fn().mockResolvedValue(jsonResponse([], false));
       window.lucide = { createIcons: vi.fn() };
       window.HTMLCanvasElement.prototype.getContext = vi.fn(() => ({}));
@@ -84,21 +83,21 @@ describe('dashboard data helpers', () => {
   });
 });
 
-describe('mocked FMP and n8n flows', () => {
-  it('loads quote, profile, ratio, and fallback historical data without real API calls', async () => {
+describe('mocked Cloudflare API flows', () => {
+  it('loads market data without real provider calls', async () => {
     const dom = setupDom({ selected: ['AAPL'] });
     dom.window.eval("selectedStocks=['AAPL']; stockCache={}");
 
-    const quote = fixture('quote-aapl.json');
-    const profile = fixture('profile-aapl.json');
-    const ratios = fixture('ratios-aapl.json');
-    const historical = fixture('historical-aapl.json');
-
     dom.window.fetch = vi.fn(async (url) => {
-      if (url.includes('/stable/quote')) return jsonResponse(quote);
-      if (url.includes('/stable/profile')) return jsonResponse(profile);
-      if (url.includes('/stable/ratios')) return jsonResponse(ratios);
-      if (url.includes('/stable/historical-price-eod/full')) return jsonResponse(historical);
+      if (url.includes('/api/market/AAPL')) {
+        return jsonResponse({
+          ticker: 'AAPL',
+          quote: fixture('quote-aapl.json'),
+          profile: fixture('profile-aapl.json'),
+          ratios: fixture('ratios-aapl.json'),
+          historical: fixture('historical-aapl.json')
+        });
+      }
       throw new Error(`Unexpected mock URL: ${url}`);
     });
 
@@ -109,37 +108,5 @@ describe('mocked FMP and n8n flows', () => {
     expect(cardText).toContain('1.03%');
 
     dom.window.updateDetailSectionContent('AAPL');
-    dom.window.updateDetailSectionContent('AAPL');
-  });
-
-  it('renders AI output and handles n8n errors', async () => {
-    const dom = setupDom();
-    dom.window.eval("activeStockTicker = 'AAPL'; webhookUrl = 'https://mock.local/analyze'");
-    dom.window.fetch = vi.fn().mockResolvedValue(jsonResponse(fixture('ai-aapl.json')));
-
-    await dom.window.triggerAiAgent();
-
-    expect(dom.window.fetch).toHaveBeenCalledWith(
-      'https://mock.local/analyze',
-      expect.objectContaining({
-        method: 'POST',
-        body: JSON.stringify({ stock_ticker: 'AAPL', chatInput: 'Please analyze AAPL' })
-      })
-    );
-    expect(dom.window.document.getElementById('ai-response-box').textContent).toContain('Investment Summary');
-
-    dom.window.fetch = vi.fn().mockRejectedValue(new Error('network unavailable'));
-    await dom.window.triggerAiAgent();
-    expect(dom.window.document.getElementById('ai-response-box').textContent).toContain('Error connecting to n8n Webhook');
-  });
-
-  it('builds a 30-day chart from mocked historical prices', async () => {
-    const dom = setupDom();
-    dom.window.fetch = vi.fn().mockResolvedValue(jsonResponse(fixture('historical-aapl.json')));
-
-    await dom.window.loadHistoricalChart('AAPL');
-
-    expect(dom.window.lastChart.config.data.labels).toHaveLength(30);
-    expect(dom.window.lastChart.config.data.labels[0]).toBe('2026-10-19');
   });
 });

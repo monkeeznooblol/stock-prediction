@@ -1,8 +1,12 @@
 import json
 from urllib.parse import parse_qs, urlparse
 
-from .config import bounded_int, cors_origin, normalize_ticker
-from .services import FMPClient, ProviderError, build_analysis, gemini_analysis
+try:
+    from .config import bounded_int, cors_origin, normalize_ticker
+    from .services import FMPClient, ProviderError, build_analysis, gemini_analysis
+except ImportError:
+    from config import bounded_int, cors_origin, normalize_ticker
+    from services import FMPClient, ProviderError, build_analysis, gemini_analysis
 
 VERSION = "1.0.0"
 

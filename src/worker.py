@@ -2,7 +2,7 @@ import json
 from urllib.parse import parse_qs, urlparse
 
 from .config import bounded_int, cors_origin, normalize_ticker
-from .services import FMPClient, ProviderError, build_analysis, openai_analysis
+from .services import FMPClient, ProviderError, build_analysis, gemini_analysis
 
 VERSION = "1.0.0"
 
@@ -129,16 +129,16 @@ async def handle(request, env=None):
                 financials["balance_sheet"],
                 financials["cash_flow_statement"],
             )
-            openai_key = env_value(env, "OPENAI_API_KEY")
-            if openai_key:
-                model = env_value(env, "OPENAI_MODEL", "gpt-5-nano")
-                ai_text = await openai_analysis(openai_key, model, ticker, body.get("chatInput") or f"Please analyze {ticker}")
+            gemini_key = env_value(env, "GEMINI_API_KEY")
+            if gemini_key:
+                model = env_value(env, "GEMINI_MODEL", "gemini-flash-latest")
+                ai_text = await gemini_analysis(gemini_key, model, ticker, body.get("chatInput") or f"Please analyze {ticker}")
                 if ai_text:
                     lowered = ai_text.strip().lower()
                     recommendation = next((item for item in ("buy", "sell", "neutral") if lowered.startswith(item)), report["recommendation"])
                     report["recommendation"] = recommendation
                     report["summary"] = ai_text.split("\n", 1)[0][:500]
-                    report["provider"] = "openai"
+                    report["provider"] = "gemini"
             return json_response(report, origin=origin)
         except ProviderError as exc:
             return error_response("provider_error", str(exc), 502, origin)

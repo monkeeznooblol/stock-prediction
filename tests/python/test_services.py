@@ -1,6 +1,6 @@
 import asyncio
 
-from src.services import FMPClient, recommendation_from_metrics
+from src.services import FMPClient, gemini_analysis, recommendation_from_metrics
 
 
 def test_recommendation_is_normalized():
@@ -27,3 +27,24 @@ def test_fmp_financials_shape():
     assert data["income_statement"] == [{"revenue": 100}]
     assert data["balance_sheet"] == [{"totalCurrentAssets": 50}]
     assert data["cash_flow_statement"] == [{"operatingCashFlow": 25}]
+
+
+def test_gemini_uses_latest_alias_and_extracts_text():
+    captured = {}
+
+    async def fake_fetch(url, headers=None, method="GET", body=None):
+        captured.update(url=url, headers=headers, method=method, body=body)
+        return {
+            "candidates": [{
+                "content": {"parts": [{"text": "buy — AAPL is trending up"}]}
+            }]
+        }
+
+    async def run():
+        return await gemini_analysis("test-key", None, "AAPL", None, fetch_json=fake_fetch)
+
+    text = asyncio.run(run())
+    assert text == "buy — AAPL is trending up"
+    assert "gemini-flash-latest" in captured["url"]
+    assert captured["headers"]["x-goog-api-key"] == "test-key"
+    assert captured["method"] == "POST"

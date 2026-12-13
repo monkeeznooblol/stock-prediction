@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Equity AI">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon.svg">
     <title>Equity AI Agent Dashboard</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,6 +24,49 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .pwa-install-banner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; }
+        .mobile-stocks-button, .mobile-panel-backdrop { display: none; }
+
+        @media (max-width: 767px) {
+            body { min-height: 100dvh; }
+            #dashboard-header { padding: 10px 12px; }
+            #dashboard-header h1 { font-size: 15px; }
+            #dashboard-header .header-copy { display: none; }
+            #dashboard-header .header-actions { gap: 6px; }
+            #dashboard-header .header-action { padding: 9px; }
+            #dashboard-header .header-action-text { display: none; }
+            #dashboard-app { min-height: 100dvh; }
+            #dashboard-layout { display: block; overflow: visible; }
+            #dashboard-layout > main { padding: 12px; padding-bottom: 88px; overflow: visible; }
+            #dashboard-layout > main > div:first-child { padding: 16px; }
+            #stock-cards-container { grid-template-columns: 1fr; gap: 12px; }
+            #stock-detail-section { padding: 16px; }
+            #stock-detail-section [class*="lg:grid-cols-3"] { grid-template-columns: 1fr; }
+            #tab-content-chart [class*="lg:col-span-2"] { min-width: 0; }
+            #tab-content-chart .relative.h-64 { height: 220px; }
+            #stock-panel {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                height: 72dvh;
+                z-index: 55;
+                border-left: 0;
+                border-top: 1px solid #e2e8f0;
+                border-radius: 18px 18px 0 0;
+                transform: translateY(105%);
+                transition: transform 220ms ease;
+            }
+            #stock-panel.mobile-open { transform: translateY(0); }
+            .mobile-panel-backdrop { display: block; position: fixed; inset: 0; z-index: 54; background: rgba(15, 23, 42, 0.42); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+            .mobile-panel-backdrop.mobile-open { opacity: 1; pointer-events: auto; }
+            .mobile-stocks-button { display: flex; position: fixed; left: 12px; bottom: 12px; z-index: 45; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.28); }
+            #toast-container { left: 12px; right: 12px; bottom: 76px; }
+            #toast-container > div { width: 100%; }
+            .pwa-install-banner { bottom: 76px; }
+            #auth-gate { padding: 16px; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
@@ -44,22 +93,22 @@
             </div>
             <div>
                 <h1 class="text-xl font-bold text-slate-900 tracking-tight">Equity AI Agent Dashboard</h1>
-                <p class="text-xs text-slate-500">Autonomous US Stock Research & Technical Analysis Suite</p>
+                <p class="header-copy text-xs text-slate-500">Autonomous US Stock Research & Technical Analysis Suite</p>
             </div>
         </div>
 
-        <div class="flex items-center space-x-3">
-            <button onclick="openConfigModal()" class="flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
+        <div class="header-actions flex items-center space-x-3">
+            <button onclick="openConfigModal()" class="header-action flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
                 <i data-lucide="key" class="w-4 h-4 text-slate-500"></i>
-                <span>API Settings</span>
+                <span class="header-action-text">API Settings</span>
             </button>
-            <button onclick="openBackendGuideModal()" class="flex items-center space-x-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-lg transition-colors border border-blue-200">
+            <button onclick="openBackendGuideModal()" class="header-action flex items-center space-x-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-lg transition-colors border border-blue-200">
                 <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i>
-                <span>API Guide</span>
+                <span class="header-action-text">API Guide</span>
             </button>
-            <button id="auth-sign-out-button" class="flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
+            <button id="auth-sign-out-button" class="header-action flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
                 <i data-lucide="log-out" class="w-4 h-4 text-slate-500"></i>
-                <span>Sign out</span>
+                <span class="header-action-text">Sign out</span>
             </button>
         </div>
     </header>
@@ -97,7 +146,7 @@
 
     <div id="dashboard-app" class="hidden flex-1 flex-col">
         <!-- Main Layout -->
-        <div class="flex-1 flex overflow-hidden">
+        <div id="dashboard-layout" class="flex-1 flex overflow-hidden">
             
             <!-- Main Content Area -->
             <main class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar">
@@ -241,7 +290,7 @@
             </main>
 
             <!-- Right Side Panel -->
-            <aside class="w-80 bg-white border-l border-slate-200 flex flex-col z-20 shadow-sm">
+            <aside id="stock-panel" class="w-80 bg-white border-l border-slate-200 flex flex-col z-20 shadow-sm">
                 <div class="p-4 border-b border-slate-200 flex flex-col gap-3">
                     <div class="flex justify-between items-center">
                         <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-2">
@@ -263,6 +312,25 @@
                     <button onclick="resetDefaultStocks()" class="text-blue-600 hover:underline font-medium">Reset Defaults</button>
                 </div>
             </aside>
+        </div>
+    </div>
+
+    <div id="stock-panel-backdrop" class="mobile-panel-backdrop" onclick="closeStockPanel()"></div>
+    <button id="open-stocks-button" type="button" onclick="openStockPanel()" class="mobile-stocks-button px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl">
+        <i data-lucide="layers" class="w-5 h-5"></i>
+        <span>Stocks</span>
+    </button>
+
+    <div id="pwa-install-banner" class="pwa-install-banner hidden bg-slate-900 text-white rounded-xl p-3 shadow-2xl items-center justify-between gap-3">
+        <div class="min-w-0">
+            <p class="text-sm font-semibold">Install Equity AI</p>
+            <p id="pwa-install-message" class="text-xs text-slate-300 mt-0.5">Add it to your home screen for quick access.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button id="pwa-install-button" type="button" class="hidden px-3 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-semibold">Install</button>
+            <button type="button" onclick="dismissPwaBanner()" class="p-2 text-slate-300 hover:text-white" aria-label="Dismiss install prompt">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
         </div>
     </div>
 
@@ -481,6 +549,7 @@
             saveDashboardConfig();
             renderStockList();
             loadStockData(false);
+            if (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches) closeStockPanel();
         }
 
         function renderStockCardsUI() {
@@ -847,9 +916,71 @@
         }
         function closeBackendGuideModal() { document.getElementById('backend-guide-modal').classList.add('hidden'); }
 
+        function openStockPanel() {
+            document.getElementById('stock-panel').classList.add('mobile-open');
+            document.getElementById('stock-panel-backdrop').classList.add('mobile-open');
+        }
+
+        function closeStockPanel() {
+            document.getElementById('stock-panel').classList.remove('mobile-open');
+            document.getElementById('stock-panel-backdrop').classList.remove('mobile-open');
+        }
+
         // Neon Auth modal behavior is provided by auth-ui.js.
     </script>
     <script src="auth-config.js"></script>
     <script type="module" src="auth-ui.js"></script>
+
+    <script>
+        let deferredPwaPrompt = null;
+
+        function dismissPwaBanner() {
+            document.getElementById('pwa-install-banner').classList.add('hidden');
+            document.getElementById('pwa-install-banner').classList.remove('flex');
+            localStorage.setItem('equity-ai-pwa-dismissed', 'true');
+        }
+
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            deferredPwaPrompt = event;
+            if (localStorage.getItem('equity-ai-pwa-dismissed') !== 'true') {
+                const banner = document.getElementById('pwa-install-banner');
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+                document.getElementById('pwa-install-button').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('pwa-install-button').addEventListener('click', async () => {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+            dismissPwaBanner();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPwaPrompt = null;
+            dismissPwaBanner();
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(error => {
+                    console.warn('PWA service worker registration failed:', error);
+                });
+            });
+        }
+
+        const isStandalone = (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches)
+            || window.navigator.standalone === true;
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (!isStandalone && isIOS && localStorage.getItem('equity-ai-pwa-dismissed') !== 'true') {
+            document.getElementById('pwa-install-message').textContent = 'Tap Share, then Add to Home Screen.';
+            const banner = document.getElementById('pwa-install-banner');
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+        }
+    </script>
 </body>
 </html>

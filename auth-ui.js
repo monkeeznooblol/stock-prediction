@@ -17,6 +17,7 @@ const submitButton = document.getElementById("gate-submit-button");
 const status = document.getElementById("gate-auth-status");
 const signinTab = document.getElementById("gate-signin-tab");
 const signupTab = document.getElementById("gate-signup-tab");
+const loadingScreen = document.getElementById("session-loading");
 
 let mode = "signin";
 let currentUser = null;
@@ -105,31 +106,49 @@ window.neonDashboardStore = {
 };
 
 async function refreshSession() {
-  const result = await authClient.getSession();
-  const session = result.data?.session;
-  const user = result.data?.user;
+  loadingScreen.classList.remove("hidden");
+  gate.classList.add("hidden");
+  gate.classList.remove("flex");
+  dashboard.classList.add("hidden");
+  dashboard.classList.remove("flex");
+  dashboardHeader.classList.add("hidden");
+  dashboardHeader.classList.remove("flex");
 
-  if (session && user) {
-    currentUser = user;
-    gate.classList.add("hidden");
-    gate.classList.remove("flex");
-    dashboardHeader.classList.remove("hidden");
-    dashboardHeader.classList.add("flex");
-    dashboard.classList.remove("hidden");
-    dashboard.classList.add("flex");
+  try {
+    const result = await authClient.getSession();
+    const session = result.data?.session;
+    const user = result.data?.user;
 
-    window.dispatchEvent(new CustomEvent("neon-auth-session-ready", {
-      detail: { user },
-    }));
-  } else {
-    currentUser = null;
-    dashboard.classList.add("hidden");
-    dashboard.classList.remove("flex");
-    dashboardHeader.classList.add("hidden");
-    dashboardHeader.classList.remove("flex");
-    gate.classList.remove("hidden");
-    gate.classList.add("flex");
+    if (session && user) {
+      currentUser = user;
+      gate.classList.add("hidden");
+      gate.classList.remove("flex");
+      dashboardHeader.classList.remove("hidden");
+      dashboardHeader.classList.add("flex");
+      dashboard.classList.remove("hidden");
+      dashboard.classList.add("flex");
+
+      window.dispatchEvent(new CustomEvent("neon-auth-session-ready", {
+        detail: { user },
+      }));
+    } else {
+      showSignedOutPage();
+    }
+  } catch (_error) {
+    showSignedOutPage();
+  } finally {
+    loadingScreen.classList.add("hidden");
   }
+}
+
+function showSignedOutPage() {
+  currentUser = null;
+  dashboard.classList.add("hidden");
+  dashboard.classList.remove("flex");
+  dashboardHeader.classList.add("hidden");
+  dashboardHeader.classList.remove("flex");
+  gate.classList.remove("hidden");
+  gate.classList.add("flex");
 }
 
 signinTab.addEventListener("click", () => setMode("signin"));

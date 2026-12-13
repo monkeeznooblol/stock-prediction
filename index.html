@@ -24,6 +24,17 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
+    <!-- Session Loading Screen -->
+    <main id="session-loading" class="min-h-screen flex items-center justify-center p-6 bg-slate-100">
+        <section class="text-center space-y-4">
+            <div class="mx-auto w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <div>
+                <p class="text-sm font-semibold text-slate-800">Checking your session</p>
+                <p class="text-xs text-slate-500 mt-1">Please wait...</p>
+            </div>
+        </section>
+    </main>
+
     <!-- Top Header -->
     <header id="dashboard-header" class="hidden bg-white border-b border-slate-200 sticky top-0 z-30 px-6 py-4 flex items-center justify-between shadow-sm">
         <div class="flex items-center space-x-3">
@@ -53,7 +64,7 @@
     </header>
 
     <!-- Authentication Gate -->
-    <main id="auth-gate" class="min-h-screen flex items-center justify-center p-6 bg-slate-100">
+    <main id="auth-gate" class="hidden min-h-screen items-center justify-center p-6 bg-slate-100">
         <section class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl p-6 space-y-5">
             <div class="text-center space-y-2">
                 <div class="mx-auto w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-sm">

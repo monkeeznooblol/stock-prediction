@@ -5,4 +5,5 @@ import { defineConfig } from "@neon/config/v1";
 // `aiGateway: true` if the policy should declare it.
 export default defineConfig({
   auth: true,
+  dataApi: true,
 });

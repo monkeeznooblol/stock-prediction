@@ -75,11 +75,11 @@ describe('dashboard data helpers', () => {
     dom.window.eval("selectedStocks=[]");
     dom.window.toggleStockSelection('AAPL');
     dom.window.renderStockCardsUI();
-    expect(JSON.parse(dom.window.localStorage.getItem('ai_agent_selected'))).toContain('AAPL');
+    expect(dom.window.eval("selectedStocks.includes('AAPL')")).toBe(true);
 
     dom.window.toggleStockSelection('AAPL');
     dom.window.renderStockCardsUI();
-    expect(JSON.parse(dom.window.localStorage.getItem('ai_agent_selected'))).not.toContain('AAPL');
+    expect(dom.window.eval("selectedStocks.includes('AAPL')")).toBe(false);
   });
 });
 

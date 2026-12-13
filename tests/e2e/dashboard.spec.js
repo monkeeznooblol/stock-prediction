@@ -17,10 +17,21 @@ async function mockApis(page) {
   );
 }
 
+async function authenticateForTest(page) {
+  const stamp = Date.now();
+  await page.locator('#gate-signup-tab').click();
+  await page.locator('#gate-email').fill(`dashboard-e2e-${stamp}@example.com`);
+  await page.locator('#gate-password').fill(`Test-${stamp}-A9!`);
+  await page.locator('#gate-submit-button').click();
+  await expect(page.locator('#dashboard-app')).toBeVisible({ timeout: 15_000 });
+}
+
 test.beforeEach(async ({ page }) => {
   await mockApis(page);
   await page.addInitScript(() => localStorage.clear());
   await page.goto('/');
+  await expect(page.locator('#auth-gate')).toBeVisible({ timeout: 10_000 });
+  await authenticateForTest(page);
 });
 
 test('loads empty state and filters and selects stocks', async ({ page }) => {
@@ -109,27 +120,18 @@ test('adds a custom stock and opens and closes the n8n guide', async ({ page }) 
 
 test('creates a real Neon Auth test user and reads the session', async ({ page }) => {
   test.setTimeout(60_000);
+
+  await page.locator('#auth-sign-out-button').click();
+  await expect(page.locator('#auth-gate')).toBeVisible({ timeout: 10_000 });
+
+  await page.locator('#gate-signup-tab').click();
   const stamp = Date.now();
   const email = `neon-auth-test-${stamp}@example.com`;
-  const consoleErrors = [];
-  page.on('console', message => {
-    if (message.type() === 'error') consoleErrors.push(message.text());
-  });
+  await page.locator('#gate-email').fill(email);
+  await page.locator('#gate-password').fill(`Test-${stamp}-A9!`);
+  await page.locator('#gate-submit-button').click();
 
-  await page.getByRole('button', { name: 'Sign up', exact: true }).click();
-  await page.locator('#auth-email').fill(email);
-  await page.locator('#auth-password').fill(`Test-${stamp}-A9!`);
-  await page.getByRole('button', { name: 'Create account', exact: true }).click();
-
-  await page.waitForTimeout(10_000);
-  const status = await page.locator('#auth-status').textContent();
-  const sdkReady = await page.evaluate(() => Boolean(window.neonAuthClient));
-  if (!status?.includes('Account created and signed in')) {
-    throw new Error(`Neon signup did not succeed. SDK ready: ${sdkReady}. Status: ${status || '(empty)'}. Browser errors: ${consoleErrors.join(' | ')}`);
-  }
-
-  await expect(page.locator('#auth-signed-in-view')).toBeVisible();
-  await expect(page.locator('#auth-user-email')).toHaveText(email);
+  await expect(page.locator('#dashboard-app')).toBeVisible({ timeout: 15_000 });
 
   const session = await page.evaluate(async () => {
     const result = await window.neonAuthClient.getSession();
@@ -141,4 +143,24 @@ test('creates a real Neon Auth test user and reads the session', async ({ page }
 
   expect(session.hasSession).toBe(true);
   expect(session.email).toBe(email);
+
+  await page.locator('aside button').filter({ has: page.locator('[data-lucide="plus"]') }).click();
+  await page.locator('#add-stock-symbol').fill('IBM');
+  await page.locator('#add-stock-name').fill('International Business Machines');
+  await page.getByRole('button', { name: 'Add Stock', exact: true }).click();
+  await page.waitForTimeout(1500);
+
+  await page.reload();
+  await expect(page.locator('#dashboard-app')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#sidebar-stock-list')).toContainText('IBM');
+
+  await page.locator('#auth-sign-out-button').click();
+  await expect(page.locator('#auth-gate')).toBeVisible({ timeout: 10_000 });
+  await page.locator('#gate-signup-tab').click();
+  const secondStamp = Date.now();
+  await page.locator('#gate-email').fill(`neon-auth-second-${secondStamp}@example.com`);
+  await page.locator('#gate-password').fill(`Test-${secondStamp}-A9!`);
+  await page.locator('#gate-submit-button').click();
+  await expect(page.locator('#dashboard-app')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#sidebar-stock-list')).not.toContainText('IBM');
 });

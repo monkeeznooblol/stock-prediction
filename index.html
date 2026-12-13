@@ -25,7 +25,7 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
     <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-6 py-4 flex items-center justify-between shadow-sm">
+    <header id="dashboard-header" class="hidden bg-white border-b border-slate-200 sticky top-0 z-30 px-6 py-4 flex items-center justify-between shadow-sm">
         <div class="flex items-center space-x-3">
             <div class="bg-blue-600 text-white p-2 rounded-lg font-bold flex items-center justify-center shadow-sm">
                 <i data-lucide="trending-up" class="w-6 h-6"></i>
@@ -37,10 +37,6 @@
         </div>
 
         <div class="flex items-center space-x-3">
-            <button id="auth-open-button" class="flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
-                <i data-lucide="user" class="w-4 h-4 text-slate-500"></i>
-                <span>Sign up</span>
-            </button>
             <button onclick="openConfigModal()" class="flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
                 <i data-lucide="key" class="w-4 h-4 text-slate-500"></i>
                 <span>API Settings</span>
@@ -49,176 +45,213 @@
                 <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i>
                 <span>API Guide</span>
             </button>
+            <button id="auth-sign-out-button" class="flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
+                <i data-lucide="log-out" class="w-4 h-4 text-slate-500"></i>
+                <span>Sign out</span>
+            </button>
         </div>
     </header>
 
-    <!-- Main Layout -->
-    <div class="flex-1 flex overflow-hidden">
-        
-        <!-- Main Content Area -->
-        <main class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar">
-            
-            <!-- Dashboard Banner -->
-            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <!-- Authentication Gate -->
+    <main id="auth-gate" class="min-h-screen flex items-center justify-center p-6 bg-slate-100">
+        <section class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl p-6 space-y-5">
+            <div class="text-center space-y-2">
+                <div class="mx-auto w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-sm">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-slate-900">Equity AI Agent Dashboard</h1>
+                <p class="text-sm text-slate-500">Sign in to access your private dashboard configuration.</p>
+            </div>
+
+            <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-lg">
+                <button id="gate-signin-tab" type="button" class="px-3 py-2 text-sm font-semibold bg-white text-slate-900 rounded-md shadow-sm">Sign in</button>
+                <button id="gate-signup-tab" type="button" class="px-3 py-2 text-sm font-medium text-slate-500 rounded-md">Sign up</button>
+            </div>
+
+            <form id="gate-auth-form" class="space-y-3">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Watchlist & Live Market Feed</h2>
-                    <p class="text-sm text-slate-500">Select stocks from the right panel to monitor market data and run Gemini analysis through Cloudflare.</p>
+                    <label for="gate-email" class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                    <input id="gate-email" type="email" autocomplete="email" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                <div class="flex items-center space-x-3">
-                    <span id="selected-count-badge" class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full border border-blue-200">0 Stocks Selected</span>
-                    <button onclick="loadStockData(true)" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm flex items-center space-x-2">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>Refresh Market Data</span>
-                    </button>
+                <div>
+                    <label for="gate-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                    <input id="gate-password" type="password" autocomplete="current-password" minlength="8" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-            </div>
+                <button id="gate-submit-button" type="submit" class="w-full px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Sign in</button>
+            </form>
+            <p id="gate-auth-status" class="text-sm text-slate-500 min-h-5 text-center"></p>
+        </section>
+    </main>
 
-            <!-- Stock Cards Grid -->
-            <div id="stock-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-            <!-- Empty State -->
-            <div id="empty-cards-state" class="hidden flex-col items-center justify-center p-12 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
-                <div class="bg-blue-50 text-blue-600 p-4 rounded-full mb-3">
-                    <i data-lucide="bar-chart-2" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-base font-semibold text-slate-800">No stocks selected</h3>
-                <p class="text-sm text-slate-500 max-w-sm mt-1">Use the right side panel to search and select stocks to view their live financial metrics and run AI analysis.</p>
-            </div>
-
-            <!-- Stock Detail Drawer -->
-            <div id="stock-detail-section" class="hidden bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col gap-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200 pb-4 gap-4">
-                    <div class="flex items-center space-x-3">
-                        <div id="detail-ticker-icon" class="w-12 h-12 bg-blue-600 text-white font-bold rounded-xl flex items-center justify-center text-lg shadow-sm">AAPL</div>
-                        <div>
-                            <div class="flex items-center space-x-2">
-                                <h3 id="detail-title" class="text-xl font-bold text-slate-900">Apple Inc.</h3>
-                                <span id="detail-exchange" class="text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded font-medium">NASDAQ</span>
-                            </div>
-                            <p id="detail-sector" class="text-xs text-slate-500">Technology • Consumer Electronics</p>
-                        </div>
+    <div id="dashboard-app" class="hidden flex-1 flex-col">
+        <!-- Main Layout -->
+        <div class="flex-1 flex overflow-hidden">
+            
+            <!-- Main Content Area -->
+            <main class="flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar">
+                
+                <!-- Dashboard Banner -->
+                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Watchlist & Live Market Feed</h2>
+                        <p class="text-sm text-slate-500">Select stocks from the right panel to monitor market data and run Gemini analysis through Cloudflare.</p>
                     </div>
                     <div class="flex items-center space-x-3">
-                        <div class="text-right">
-                            <div id="detail-price" class="text-xl font-bold text-slate-900">$--.--</div>
-                            <div id="detail-change" class="text-xs font-semibold text-emerald-600">--%</div>
-                        </div>
-                        <button onclick="closeDetailSection()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
-                            <i data-lucide="x" class="w-5 h-5"></i>
+                        <span id="selected-count-badge" class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full border border-blue-200">0 Stocks Selected</span>
+                        <button onclick="loadStockData(true)" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm flex items-center space-x-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span>Refresh Market Data</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Tab navigation -->
-                <div class="flex border-b border-slate-200 space-x-6">
-                    <button onclick="switchTab('chart')" id="tab-btn-chart" class="pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-2">
-                        <i data-lucide="line-chart" class="w-4 h-4"></i>
-                        <span>Price Chart & Indicators</span>
-                    </button>
-                    <button onclick="switchTab('ai')" id="tab-btn-ai" class="pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
-                        <span>Gemini Investment Agent</span>
-                    </button>
+                <!-- Stock Cards Grid -->
+                <div id="stock-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <!-- Empty State -->
+                <div id="empty-cards-state" class="hidden flex-col items-center justify-center p-12 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
+                    <div class="bg-blue-50 text-blue-600 p-4 rounded-full mb-3">
+                        <i data-lucide="bar-chart-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-800">No stocks selected</h3>
+                    <p class="text-sm text-slate-500 max-w-sm mt-1">Use the right side panel to search and select stocks to view their live financial metrics and run AI analysis.</p>
                 </div>
 
-                <!-- Tab 1: Dynamic Market Indicators -->
-                <div id="tab-content-chart" class="flex flex-col gap-6">
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col">
-                            <div class="flex justify-between items-center mb-3">
-                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">30-Day Historical Price</span>
-                                <span class="text-xs text-slate-400" id="chart-dates">Market Trend</span>
-                            </div>
-                            <div class="relative h-64 w-full">
-                                <canvas id="stockPriceChart"></canvas>
+                <!-- Stock Detail Drawer -->
+                <div id="stock-detail-section" class="hidden bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col gap-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200 pb-4 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div id="detail-ticker-icon" class="w-12 h-12 bg-blue-600 text-white font-bold rounded-xl flex items-center justify-center text-lg shadow-sm">AAPL</div>
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <h3 id="detail-title" class="text-xl font-bold text-slate-900">Apple Inc.</h3>
+                                    <span id="detail-exchange" class="text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded font-medium">NASDAQ</span>
+                                </div>
+                                <p id="detail-sector" class="text-xs text-slate-500">Technology • Consumer Electronics</p>
                             </div>
                         </div>
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3 block">Calculated Technical Indicators</span>
-                                <div class="space-y-3 mt-2">
-                                    <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
-                                        <span class="text-slate-500">Current Ratio (Liquidity)</span>
-                                        <span id="ind-current-ratio" class="font-semibold text-slate-800">Calculating...</span>
-                                    </div>
-                                    <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
-                                        <span class="text-slate-500">Debt-to-Capital</span>
-                                        <span id="ind-debt-capital" class="font-semibold text-slate-800">Calculating...</span>
-                                    </div>
-                                    <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
-                                        <span class="text-slate-500">52-Week High / Low</span>
-                                        <span id="ind-high-low" class="font-semibold text-slate-800 text-xs">-- / --</span>
-                                    </div>
-                                    <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
-                                        <span class="text-slate-500">Market Cap</span>
-                                        <span id="ind-mktcap" class="font-semibold text-slate-800">--</span>
-                                    </div>
-                                </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="text-right">
+                                <div id="detail-price" class="text-xl font-bold text-slate-900">$--.--</div>
+                                <div id="detail-change" class="text-xs font-semibold text-emerald-600">--%</div>
                             </div>
-                            <button onclick="switchTab('ai'); triggerAiAgent();" class="mt-4 w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center space-x-2 shadow-sm">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Run Gemini Analysis</span>
+                            <button onclick="closeDetailSection()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                                <i data-lucide="x" class="w-5 h-5"></i>
                             </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Tab 2: AI Agent Output -->
-                <div id="tab-content-ai" class="hidden flex flex-col gap-4">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <h4 class="text-sm font-semibold text-slate-900">Equity Research Director Agent Output</h4>
-                            <p class="text-xs text-slate-500">Combines technical and fundamental analysis through the Cloudflare API</p>
-                        </div>
-                        <button onclick="triggerAiAgent()" id="run-agent-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm flex items-center space-x-2">
-                            <i data-lucide="play" class="w-4 h-4"></i>
-                            <span>Generate AI Report</span>
+                    <!-- Tab navigation -->
+                    <div class="flex border-b border-slate-200 space-x-6">
+                        <button onclick="switchTab('chart')" id="tab-btn-chart" class="pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-2">
+                            <i data-lucide="line-chart" class="w-4 h-4"></i>
+                            <span>Price Chart & Indicators</span>
+                        </button>
+                        <button onclick="switchTab('ai')" id="tab-btn-ai" class="pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
+                            <span>Gemini Investment Agent</span>
                         </button>
                     </div>
 
-                    <div id="ai-loader" class="hidden flex-col items-center justify-center py-16 bg-slate-50 border border-slate-200 rounded-xl">
-                        <div class="relative w-12 h-12 mb-4">
-                            <div class="absolute inset-0 border-4 border-blue-200 rounded-full animate-pulse"></div>
-                            <div class="absolute inset-0 border-4 border-blue-600 rounded-full animate-spin border-t-transparent"></div>
+                    <!-- Tab 1: Dynamic Market Indicators -->
+                    <div id="tab-content-chart" class="flex flex-col gap-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">30-Day Historical Price</span>
+                                    <span class="text-xs text-slate-400" id="chart-dates">Market Trend</span>
+                                </div>
+                                <div class="relative h-64 w-full">
+                                    <canvas id="stockPriceChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3 block">Calculated Technical Indicators</span>
+                                    <div class="space-y-3 mt-2">
+                                        <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
+                                            <span class="text-slate-500">Current Ratio (Liquidity)</span>
+                                            <span id="ind-current-ratio" class="font-semibold text-slate-800">Calculating...</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
+                                            <span class="text-slate-500">Debt-to-Capital</span>
+                                            <span id="ind-debt-capital" class="font-semibold text-slate-800">Calculating...</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
+                                            <span class="text-slate-500">52-Week High / Low</span>
+                                            <span id="ind-high-low" class="font-semibold text-slate-800 text-xs">-- / --</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-slate-200">
+                                            <span class="text-slate-500">Market Cap</span>
+                                            <span id="ind-mktcap" class="font-semibold text-slate-800">--</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="switchTab('ai'); triggerAiAgent();" class="mt-4 w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center space-x-2 shadow-sm">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    <span>Run Gemini Analysis</span>
+                                </button>
+                            </div>
                         </div>
-                        <p class="text-sm font-medium text-slate-700">Connecting to the Gemini API through Cloudflare...</p>
                     </div>
 
-                    <div id="ai-response-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-6 text-sm text-slate-700 leading-relaxed space-y-4"></div>
-
-                    <div id="ai-empty-state" class="flex flex-col items-center justify-center py-12 bg-slate-50 border border-slate-200 rounded-xl text-center">
-                        <div class="bg-blue-50 text-blue-600 p-3 rounded-full mb-3">
-                            <i data-lucide="bot" class="w-6 h-6"></i>
+                    <!-- Tab 2: AI Agent Output -->
+                    <div id="tab-content-ai" class="hidden flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-900">Equity Research Director Agent Output</h4>
+                                <p class="text-xs text-slate-500">Combines technical and fundamental analysis through the Cloudflare API</p>
+                            </div>
+                            <button onclick="triggerAiAgent()" id="run-agent-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm flex items-center space-x-2">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Generate AI Report</span>
+                            </button>
                         </div>
-                        <h4 class="text-sm font-semibold text-slate-800">Ready to analyze this stock</h4>
+
+                        <div id="ai-loader" class="hidden flex-col items-center justify-center py-16 bg-slate-50 border border-slate-200 rounded-xl">
+                            <div class="relative w-12 h-12 mb-4">
+                                <div class="absolute inset-0 border-4 border-blue-200 rounded-full animate-pulse"></div>
+                                <div class="absolute inset-0 border-4 border-blue-600 rounded-full animate-spin border-t-transparent"></div>
+                            </div>
+                            <p class="text-sm font-medium text-slate-700">Connecting to the Gemini API through Cloudflare...</p>
+                        </div>
+
+                        <div id="ai-response-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-6 text-sm text-slate-700 leading-relaxed space-y-4"></div>
+
+                        <div id="ai-empty-state" class="flex flex-col items-center justify-center py-12 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                            <div class="bg-blue-50 text-blue-600 p-3 rounded-full mb-3">
+                                <i data-lucide="bot" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-sm font-semibold text-slate-800">Ready to analyze this stock</h4>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </main>
 
-        <!-- Right Side Panel -->
-        <aside class="w-80 bg-white border-l border-slate-200 flex flex-col z-20 shadow-sm">
-            <div class="p-4 border-b border-slate-200 flex flex-col gap-3">
-                <div class="flex justify-between items-center">
-                    <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-2">
-                        <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
-                        <span>Available Stocks</span>
-                    </h2>
-                    <button onclick="openAddStockModal()" class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                    </button>
+            <!-- Right Side Panel -->
+            <aside class="w-80 bg-white border-l border-slate-200 flex flex-col z-20 shadow-sm">
+                <div class="p-4 border-b border-slate-200 flex flex-col gap-3">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+                            <span>Available Stocks</span>
+                        </h2>
+                        <button onclick="openAddStockModal()" class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                        <input type="text" id="stock-search-input" oninput="filterStockList()" placeholder="Search ticker or name..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+                    </div>
                 </div>
-                <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
-                    <input type="text" id="stock-search-input" oninput="filterStockList()" placeholder="Search ticker or name..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+                <div id="sidebar-stock-list" class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar"></div>
+                <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-500 flex justify-between items-center">
+                    <span>Stored in Neon Database</span>
+                    <button onclick="resetDefaultStocks()" class="text-blue-600 hover:underline font-medium">Reset Defaults</button>
                 </div>
-            </div>
-            <div id="sidebar-stock-list" class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar"></div>
-            <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-500 flex justify-between items-center">
-                <span>Stored in LocalStorage</span>
-                <button onclick="resetDefaultStocks()" class="text-blue-600 hover:underline font-medium">Reset Defaults</button>
-            </div>
-        </aside>
+            </aside>
+        </div>
     </div>
 
     <!-- Modals -->
@@ -296,40 +329,6 @@
         </div>
     </div>
 
-    <!-- Neon Auth Modal -->
-    <div id="auth-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-                <h3 class="text-base font-bold text-slate-900">Neon Account</h3>
-                <button id="auth-close-button" class="text-slate-400 hover:text-slate-600" aria-label="Close account dialog">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div id="auth-signed-out-view">
-                <p class="text-sm text-slate-500 mb-4">Create an account with email and password.</p>
-                <form id="auth-signup-form" class="space-y-3">
-                    <div>
-                        <label for="auth-email" class="block text-sm font-medium text-slate-700 mb-1">Email</label>
-                        <input type="email" id="auth-email" autocomplete="email" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label for="auth-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-                        <input type="password" id="auth-password" autocomplete="new-password" minlength="8" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <button type="submit" class="w-full px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Create account</button>
-                </form>
-            </div>
-
-            <div id="auth-signed-in-view" class="hidden space-y-3">
-                <p class="text-sm text-slate-600">Signed in as <strong id="auth-user-email" class="text-slate-900"></strong></p>
-                <button id="auth-sign-out" type="button" class="w-full px-4 py-2 text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg">Sign out</button>
-            </div>
-
-            <p id="auth-status" class="text-sm text-slate-500 min-h-5"></p>
-        </div>
-    </div>
-
     <!-- Script Block with Dynamic Market Indicator Engine -->
     <script>
         const DEFAULT_API_BASE_URL = 'https://stock-prediction-api.curtiswong-preface.workers.dev';
@@ -348,7 +347,7 @@
             { symbol: 'SPY', name: 'SPDR S&P 500 ETF Trust' }
         ];
 
-        let allStocks = [];
+        let allStocks = DEFAULT_STOCKS.map(stock => ({ ...stock }));
         let selectedStocks = [];
         let apiBaseUrl = DEFAULT_API_BASE_URL;
         let activeStockTicker = null;
@@ -356,39 +355,61 @@
         let stockCache = {};
 
         window.addEventListener('DOMContentLoaded', async () => {
-            loadLocalStorage();
+            lucide.createIcons();
+        });
+
+        window.addEventListener('neon-auth-session-ready', async () => {
+            await loadDatabaseConfig();
             renderStockList();
             renderStockCardsUI();
             await loadStockData(false);
             lucide.createIcons();
         });
 
-        function loadLocalStorage() {
-            const savedStocks = localStorage.getItem('ai_agent_stocks');
-            allStocks = savedStocks ? JSON.parse(savedStocks) : DEFAULT_STOCKS;
+        async function loadDatabaseConfig() {
+            allStocks = DEFAULT_STOCKS.map(stock => ({ ...stock }));
+            selectedStocks = [];
+            apiBaseUrl = DEFAULT_API_BASE_URL;
 
-            const savedSelected = localStorage.getItem('ai_agent_selected');
-            selectedStocks = savedSelected ? JSON.parse(savedSelected) : [];
+            if (!window.neonDashboardStore) return;
 
-            const savedApiBaseUrl = localStorage.getItem('ai_agent_api_base_url');
-            if (savedApiBaseUrl && !savedApiBaseUrl.startsWith('https://stock-prediction-henna.vercel.app')) {
-                apiBaseUrl = savedApiBaseUrl;
+            try {
+                const saved = await window.neonDashboardStore.load();
+                if (saved) {
+                    allStocks = Array.isArray(saved.stocks) ? saved.stocks : allStocks;
+                    selectedStocks = Array.isArray(saved.selected) ? saved.selected : [];
+                    if (typeof saved.api_base_url === 'string' && saved.api_base_url) {
+                        apiBaseUrl = saved.api_base_url;
+                    }
+                }
+            } catch (error) {
+                showToast(error.message || 'Could not load dashboard configuration', 'info');
             }
         }
 
-        function saveLocalStorage() {
-            localStorage.setItem('ai_agent_stocks', JSON.stringify(allStocks));
-            localStorage.setItem('ai_agent_selected', JSON.stringify(selectedStocks));
-            localStorage.setItem('ai_agent_api_base_url', apiBaseUrl);
+        async function saveDashboardConfig(showSuccess = false) {
+            if (!window.neonDashboardStore) return;
+
+            try {
+                await window.neonDashboardStore.save({
+                    stocks: allStocks,
+                    selected: selectedStocks,
+                    apiBaseUrl,
+                });
+                if (showSuccess) showToast('Dashboard configuration saved');
+            } catch (error) {
+                showToast(error.message || 'Could not save dashboard configuration', 'info');
+            }
         }
 
         function resetDefaultStocks() {
-            allStocks = DEFAULT_STOCKS;
+            allStocks = DEFAULT_STOCKS.map(stock => ({ ...stock }));
             selectedStocks = [];
-            saveLocalStorage();
+            apiBaseUrl = DEFAULT_API_BASE_URL;
+            saveDashboardConfig(true);
             renderStockList();
             loadStockData(true);
-            showToast('Reset to default stock list', 'info');
+            showToast('Reset to default dashboard configuration', 'info');
         }
 
         function showToast(message, type = 'success') {
@@ -424,15 +445,15 @@
                         <div class="flex items-center space-x-2.5">
                             <div class="w-8 h-8 rounded-lg ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center text-xs font-bold">
                                 ${stock.symbol}
-                            </div>
-                            <div class="text-left overflow-hidden">
-                                <div class="text-xs font-bold truncate max-w-[140px]">${stock.symbol}</div>
-                                <div class="text-[10px] text-slate-400 truncate max-w-[140px]">${stock.name}</div>
-                            </div>
                         </div>
-                        <input type="checkbox" ${isSelected ? 'checked' : ''} class="rounded text-blue-600 focus:ring-blue-500 w-4 h-4 pointer-events-none">
+                        <div class="text-left overflow-hidden">
+                            <div class="text-xs font-bold truncate max-w-[140px]">${stock.symbol}</div>
+                            <div class="text-[10px] text-slate-400 truncate max-w-[140px]">${stock.name}</div>
+                        </div>
                     </div>
-                `;
+                    <input type="checkbox" ${isSelected ? 'checked' : ''} class="rounded text-blue-600 focus:ring-blue-500 w-4 h-4 pointer-events-none">
+                </div>
+            `;
             }).join('');
         }
 
@@ -445,7 +466,7 @@
             } else {
                 selectedStocks.push(symbol);
             }
-            saveLocalStorage();
+            saveDashboardConfig();
             renderStockList();
             loadStockData(false);
         }
@@ -480,24 +501,24 @@
                                     ${data.tradeDate ? `<span class="text-[10px] text-slate-400 font-medium">${data.tradeDate}</span>` : ''}
                                 </div>
                                 <h4 class="text-base font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">${getCompanyName(symbol)}</h4>
-                            </div>
-                            <button onclick="event.stopPropagation(); toggleStockSelection('${symbol}');" class="text-slate-300 hover:text-slate-500 p-1">
-                                <i data-lucide="x" class="w-4 h-4"></i>
-                            </button>
                         </div>
-                        <div class="mt-4 flex justify-between items-end">
-                            <div>
-                                <div class="text-xs text-slate-400">${data.isClosed ? 'Last Closing Price' : 'Market Price'}</div>
-                                <div class="text-xl font-bold text-slate-900">${data.price}</div>
-                            </div>
-                            <div class="text-right">
-                                <span class="px-2 py-1 rounded-lg text-xs font-bold ${changeColor}">
-                                    ${sign}${data.pChange}%
-                                </span>
-                            </div>
+                        <button onclick="event.stopPropagation(); toggleStockSelection('${symbol}');" class="text-slate-300 hover:text-slate-500 p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4 flex justify-between items-end">
+                        <div>
+                            <div class="text-xs text-slate-400">${data.isClosed ? 'Last Closing Price' : 'Market Price'}</div>
+                            <div class="text-xl font-bold text-slate-900">${data.price}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-2 py-1 rounded-lg text-xs font-bold ${changeColor}">
+                                ${sign}${data.pChange}%
+                            </span>
                         </div>
                     </div>
-                `;
+                </div>
+            `;
             }).join('');
             lucide.createIcons();
         }
@@ -775,7 +796,7 @@
         function closeConfigModal() { document.getElementById('config-modal').classList.add('hidden'); }
         function saveConfigModal() {
             apiBaseUrl = document.getElementById('config-api-base-url').value.trim().replace(/\/$/, '');
-            saveLocalStorage();
+            saveDashboardConfig();
             closeConfigModal();
             loadStockData(true);
             showToast('API settings saved successfully');
@@ -800,7 +821,7 @@
             }
             if (!allStocks.some(stock => stock.symbol === symbol)) {
                 allStocks.push({ symbol, name: name || symbol });
-                saveLocalStorage();
+                saveDashboardConfig();
                 renderStockList();
                 showToast(`${symbol} added to available stocks`);
             } else {

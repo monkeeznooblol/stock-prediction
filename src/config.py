@@ -23,6 +23,8 @@ def allowed_origins(env=None):
                 raw = ""
     if not raw:
         raw = os.getenv("ALLOWED_ORIGINS", "")
+    if not raw:
+        raw = "https://stock-prediction-henna.vercel.app,https://monkeeznooblol.github.io"
     return {item.strip().rstrip("/") for item in raw.split(",") if item.strip()}
 
 

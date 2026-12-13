@@ -106,3 +106,39 @@ test('adds a custom stock and opens and closes the n8n guide', async ({ page }) 
   await page.getByRole('button', { name: 'Got it' }).click();
   await expect(page.locator('#backend-guide-modal')).toBeHidden();
 });
+
+test('creates a real Neon Auth test user and reads the session', async ({ page }) => {
+  test.setTimeout(60_000);
+  const stamp = Date.now();
+  const email = `neon-auth-test-${stamp}@example.com`;
+  const consoleErrors = [];
+  page.on('console', message => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
+
+  await page.getByRole('button', { name: 'Sign up', exact: true }).click();
+  await page.locator('#auth-email').fill(email);
+  await page.locator('#auth-password').fill(`Test-${stamp}-A9!`);
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+
+  await page.waitForTimeout(10_000);
+  const status = await page.locator('#auth-status').textContent();
+  const sdkReady = await page.evaluate(() => Boolean(window.neonAuthClient));
+  if (!status?.includes('Account created and signed in')) {
+    throw new Error(`Neon signup did not succeed. SDK ready: ${sdkReady}. Status: ${status || '(empty)'}. Browser errors: ${consoleErrors.join(' | ')}`);
+  }
+
+  await expect(page.locator('#auth-signed-in-view')).toBeVisible();
+  await expect(page.locator('#auth-user-email')).toHaveText(email);
+
+  const session = await page.evaluate(async () => {
+    const result = await window.neonAuthClient.getSession();
+    return {
+      hasSession: Boolean(result.data?.session),
+      email: result.data?.user?.email ?? null,
+    };
+  });
+
+  expect(session.hasSession).toBe(true);
+  expect(session.email).toBe(email);
+});

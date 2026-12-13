@@ -16,6 +16,18 @@ def env_value(env, name, default=""):
         return default
     try:
         value = getattr(env, name)
+        if value is not None:
+            return str(value)
+    except Exception:
+        pass
+    try:
+        value = env[name]
+        if value is not None:
+            return str(value)
+    except Exception:
+        pass
+    try:
+        value = env.get(name)
         return str(value) if value is not None else default
     except Exception:
         return default
@@ -75,7 +87,15 @@ async def handle(request, env=None):
         return error_response("cors_origin_not_allowed", "Origin is not allowed", 403)
 
     if path == "/api/health" and method == "GET":
-        return json_response({"status": "ok", "service": "stock-prediction-api", "version": VERSION}, origin=origin)
+        return json_response({
+            "status": "ok",
+            "service": "stock-prediction-api",
+            "version": VERSION,
+            "bindings": {
+                "FMP_API_KEY": bool(env_value(env, "FMP_API_KEY")),
+                "GEMINI_API_KEY": bool(env_value(env, "GEMINI_API_KEY")),
+            },
+        }, origin=origin)
 
     fmp_key = env_value(env, "FMP_API_KEY")
 
@@ -158,7 +178,8 @@ try:
     from workers import WorkerEntrypoint
 
     class Default(WorkerEntrypoint):
-        async def fetch(self, request, env, ctx):
-            return await handle(request, env)
+        async def fetch(self, request, env=None, ctx=None):
+            runtime_env = getattr(self, "env", env)
+            return await handle(request, runtime_env)
 except ImportError:
     pass

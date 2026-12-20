@@ -273,6 +273,206 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
         }
+
+        /* Material 3 color roles: vivid primary, cool canvas and restrained teal accent. */
+        :root {
+            --md-sys-color-primary: #5146d8;
+            --md-sys-color-on-primary: #ffffff;
+            --md-sys-color-primary-container: #e7e3ff;
+            --md-sys-color-on-primary-container: #30248f;
+            --md-sys-color-secondary: #006c67;
+            --md-sys-color-secondary-container: #9ff2e9;
+            --md-sys-color-surface: #fbfaff;
+            --md-sys-color-outline: #74718a;
+            --md-sys-color-outline-variant: #c9c5dc;
+            --app-canvas: #f3f4fa;
+            --app-primary: #5146d8;
+            --app-primary-soft: #eeebff;
+            --app-success: #006b56;
+            --app-success-soft: #d9f5e9;
+            --app-danger: #b3263c;
+            --app-danger-soft: #ffeaed;
+            --app-outline: #e1e2ed;
+        }
+
+        #dashboard-header { background: rgb(251 250 255 / 96%) !important; }
+        #dashboard-header > div:first-child > div:first-child,
+        #auth-gate section > div:first-child > div:first-child {
+            background: linear-gradient(145deg, #7165ed, #4438bd) !important;
+            box-shadow: 0 7px 18px rgb(81 70 216 / 28%) !important;
+        }
+        #dashboard-layout > main > div:first-child {
+            border: 0 !important;
+            background: linear-gradient(118deg, #342c9f 0%, #5146d8 56%, #7862df 100%) !important;
+            box-shadow: 0 14px 32px rgb(69 57 177 / 23%) !important;
+        }
+        #dashboard-layout > main > div:first-child h2 { color: #fff !important; }
+        #dashboard-layout > main > div:first-child p { color: rgb(255 255 255 / 84%) !important; }
+        #dashboard-layout > main > div:first-child::after {
+            border-color: rgb(255 255 255 / 24%);
+            box-shadow: 0 0 0 24px rgb(255 255 255 / 8%), 0 0 0 50px rgb(255 255 255 / 5%);
+        }
+        #selected-count-badge {
+            background: rgb(255 255 255 / 16%) !important;
+            color: #fff !important;
+            border: 1px solid rgb(255 255 255 / 30%) !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 0.01em;
+        }
+        #dashboard-layout > main > div:first-child md-filled-button {
+            --md-filled-button-container-color: #fff;
+            --md-filled-button-label-text-color: #362d9c;
+            --md-filled-button-leading-icon-color: #5146d8;
+        }
+        #dashboard-layout > main > div:first-child md-filled-button:hover { filter: brightness(.95); }
+
+        md-filled-button, md-filled-tonal-button, md-outlined-button {
+            --md-filled-button-container-color: var(--app-primary);
+            --md-filled-button-label-text-color: #fff;
+            --md-filled-button-hover-state-layer-color: #fff;
+            --md-filled-button-hover-state-layer-opacity: 0.12;
+            --md-filled-button-pressed-state-layer-color: #fff;
+            --md-filled-button-pressed-state-layer-opacity: 0.18;
+            --md-filled-tonal-button-container-color: var(--app-primary-soft);
+            --md-filled-tonal-button-label-text-color: #342b9d;
+            --md-filled-tonal-button-hover-state-layer-color: #342b9d;
+            --md-filled-tonal-button-hover-state-layer-opacity: 0.10;
+            --md-outlined-button-outline-color: #c7c9d8;
+            --md-outlined-button-label-text-color: #39405c;
+            --md-outlined-button-hover-state-layer-color: var(--app-primary);
+            --md-outlined-button-hover-state-layer-opacity: 0.08;
+            transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+        }
+        md-filled-button:hover, md-filled-tonal-button:hover, md-outlined-button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.035);
+            box-shadow: 0 4px 12px rgb(39 39 85 / 16%);
+        }
+        md-filled-button:active, md-filled-tonal-button:active, md-outlined-button:active { transform: translateY(0) scale(.98); }
+        md-filled-button:focus-visible, md-filled-tonal-button:focus-visible, md-outlined-button:focus-visible { outline: 3px solid #9a92ff; outline-offset: 3px; border-radius: 999px; }
+
+        .m3-button {
+            position: relative;
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 650;
+            line-height: 1.25rem;
+            text-decoration: none;
+            transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        }
+        .m3-button--primary { background: var(--app-primary); color: #fff; box-shadow: 0 2px 5px rgb(57 47 166 / 22%); }
+        .m3-button--primary:hover { background: #4034be; box-shadow: 0 5px 13px rgb(57 47 166 / 28%); transform: translateY(-1px); }
+        .m3-button--primary:active { background: #362aab; box-shadow: none; transform: scale(.98); }
+        .m3-button--outlined { border-color: #c7c9d8; background: transparent; color: #393e55; }
+        .m3-button--outlined:hover { border-color: #7770c9; background: #f4f2ff; box-shadow: 0 2px 8px rgb(39 39 85 / 10%); transform: translateY(-1px); }
+        .m3-button--full { width: 100%; }
+        .m3-button:focus-visible, .m3-icon-button:focus-visible, .m3-fab:focus-visible, .m3-text-button:focus-visible {
+            outline: 3px solid #8e85ff;
+            outline-offset: 3px;
+        }
+        .m3-icon-button {
+            display: inline-grid;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #5b6073;
+            cursor: pointer;
+            transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+        }
+        .m3-icon-button:hover { background: #efedff; color: #4438bd; transform: scale(1.06); }
+        .m3-icon-button:active { transform: scale(.95); }
+        .m3-icon-button--accent { background: #5146d8; color: white; box-shadow: 0 3px 9px rgb(81 70 216 / 28%); }
+        .m3-icon-button--accent:hover { background: #4034be; color: white; box-shadow: 0 5px 14px rgb(81 70 216 / 34%); }
+        .m3-icon-button--on-dark { color: #e5e2ff; }
+        .m3-icon-button--on-dark:hover { background: rgb(255 255 255 / 14%); color: #fff; }
+        .m3-text-button { padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: #4438bd; cursor: pointer; font-family: inherit; font-size: 0.75rem; font-weight: 600; line-height: 1.2rem; transition: background-color 150ms ease; }
+        .m3-text-button:hover { background: #e8e5ff; text-decoration: underline; }
+        .m3-fab { display: inline-flex; min-height: 52px; align-items: center; gap: 10px; padding: 0 20px; border: 0; border-radius: 18px; background: #5146d8; color: #fff; cursor: pointer; font-family: inherit; font-size: 0.9rem; font-weight: 650; line-height: 1.25rem; box-shadow: 0 6px 18px rgb(54 44 156 / 30%); transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+        .m3-fab:hover { background: #4034be; transform: translateY(-2px); box-shadow: 0 10px 24px rgb(54 44 156 / 36%); }
+        .m3-fab:active { transform: scale(.97); }
+
+        #stock-panel { background: #fbfaff !important; }
+        #stock-panel > div:first-child { padding: 20px 20px 18px !important; }
+        #stock-panel h2 { text-transform: none; font-size: 0.875rem !important; letter-spacing: -0.01em !important; }
+        #stock-search-input { min-height: 48px; padding-left: 42px !important; border-radius: 14px !important; background: #f0eff7 !important; }
+        #sidebar-stock-list { padding: 14px 16px 18px !important; }
+        .stock-option {
+            display: grid;
+            grid-template-columns: minmax(78px, max-content) minmax(0, 1fr) 22px;
+            align-items: center;
+            column-gap: 12px;
+            width: 100%;
+            min-height: 68px;
+            margin: 0 0 8px;
+            padding: 12px 14px;
+            border: 1px solid #e6e5ee;
+            border-radius: 16px;
+            background: #fff;
+            color: #242433;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 1px 3px rgb(37 34 71 / 4%);
+            transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+        }
+        .stock-option:hover { border-color: #b5acee; background: #f6f4ff; box-shadow: 0 4px 12px rgb(65 53 164 / 10%); transform: translateY(-1px); }
+        .stock-option:active { transform: scale(.99); }
+        .stock-option:focus-visible { outline: 3px solid #9389ed; outline-offset: 2px; }
+        .stock-option.is-selected { border-color: #a89ff0; background: #eeebff; box-shadow: inset 3px 0 #5146d8, 0 2px 7px rgb(65 53 164 / 8%); }
+        .stock-option__ticker { min-width: 0; max-width: 112px; overflow: hidden; padding: 7px 9px; border-radius: 9px; background: #f0eff6; color: #45445a; font-size: 0.72rem; font-weight: 750; line-height: 1rem; letter-spacing: .035em; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+        .stock-option.is-selected .stock-option__ticker { background: #5146d8; color: #fff; }
+        .stock-option__company { min-width: 0; }
+        .stock-option__name { display: block; overflow: hidden; color: #626477; font-size: 0.69rem; line-height: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+        .stock-option__check { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; color: transparent; }
+        .stock-option.is-selected .stock-option__check { background: #5146d8; color: #fff; }
+        #sidebar-stock-list > .text-center { padding: 28px 14px !important; color: #656779 !important; }
+        #stock-panel > div:last-child { padding: 14px 18px !important; color: #595b6b !important; }
+        #stock-panel > div:last-child button { min-height: 36px; }
+
+        #stock-cards-container > div { position: relative; overflow: hidden; background: linear-gradient(150deg, #fff 0%, #fff 72%, #f5f3ff 100%) !important; }
+        #stock-cards-container > div::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(180deg, #5146d8, #26a69a); opacity: 0; transition: opacity 160ms ease; }
+        #stock-cards-container > div:hover::before { opacity: 1; }
+        #stock-cards-container > div h4 { color: #202033 !important; }
+        #stock-cards-container > div > div:first-child > button { width: 34px; height: 34px; border-radius: 50%; background: #f2f1f7; color: #696a7a; transition: background 150ms ease, color 150ms ease, transform 150ms ease; }
+        #stock-cards-container > div > div:first-child > button:hover { background: #ffeaed; color: #b3263c; transform: rotate(90deg); }
+        #empty-cards-state > div:first-child { background: #eeebff !important; color: #5146d8 !important; }
+        #stock-detail-section { border-top: 3px solid #5146d8 !important; }
+        #detail-ticker-icon { background: linear-gradient(145deg, #5146d8, #7667e7) !important; color: white !important; box-shadow: 0 6px 14px rgb(81 70 216 / 24%) !important; }
+        #tab-btn-chart, #tab-btn-ai { min-height: 48px; padding: 12px 14px !important; border-radius: 12px 12px 0 0; transition: color 150ms ease, background-color 150ms ease; }
+        #tab-btn-chart:hover, #tab-btn-ai:hover { background: #f3f1ff; }
+        #tab-btn-chart[aria-selected="true"], #tab-btn-ai[aria-selected="true"] { color: #4438bd !important; border-color: #5146d8 !important; }
+        #tab-content-chart .bg-slate-50, #tab-content-ai .bg-slate-50 { background: #f5f4fb !important; }
+        #stock-detail-section .bg-white.rounded-lg.border { border-color: #e4e2ed !important; border-radius: 12px !important; padding: 12px !important; }
+        #auth-gate section { background: linear-gradient(160deg, #fff, #fbfaff) !important; }
+        #gate-signin-tab, #gate-signup-tab { min-height: 42px; cursor: pointer; transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+        #gate-signin-tab:hover, #gate-signup-tab:hover { background: #e9e6ff; color: #342b9d; }
+        #config-modal > div, #add-stock-modal > div, #backend-guide-modal > div { padding: 26px !important; }
+        #config-modal h3 i, #backend-guide-modal h3 i { color: #5146d8 !important; }
+        .m3-icon-button:hover { background: #efedff; }
+
+        @media (max-width: 767px) {
+            #dashboard-header { padding: 9px 14px; }
+            #dashboard-layout > main { padding: 16px; }
+            #dashboard-layout > main > div:first-child { padding: 22px 20px !important; }
+            #dashboard-layout > main > div:first-child > div:last-child { gap: 10px; }
+            #dashboard-layout > main > div:first-child md-filled-button { flex: 1 1 100%; }
+            #dashboard-layout > main > div:first-child md-filled-button::part(button) { width: 100%; }
+            #stock-panel { height: 78dvh; }
+            .stock-option { min-height: 66px; padding: 11px 14px; }
+            #tab-btn-chart, #tab-btn-ai { padding-right: 9px !important; padding-left: 9px !important; font-size: 0.78rem !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
@@ -312,10 +512,10 @@
                 <i slot="icon" data-lucide="cpu" class="w-4 h-4"></i>
                 <span class="header-action-text">API Guide</span>
             </md-filled-tonal-button>
-            <button id="auth-sign-out-button" class="header-action flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
-                <i data-lucide="log-out" class="w-4 h-4 text-slate-500"></i>
+            <md-outlined-button id="auth-sign-out-button" class="header-action">
+                <i slot="icon" data-lucide="log-out" class="w-4 h-4"></i>
                 <span class="header-action-text">Sign out</span>
-            </button>
+            </md-outlined-button>
         </div>
     </header>
 
@@ -344,7 +544,7 @@
                     <label for="gate-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
                     <input id="gate-password" type="password" autocomplete="current-password" minlength="8" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                <button id="gate-submit-button" type="submit" class="w-full px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Sign in</button>
+                <button id="gate-submit-button" type="submit" class="m3-button m3-button--primary m3-button--full">Sign in</button>
             </form>
             <p id="gate-auth-status" class="text-sm text-slate-500 min-h-5 text-center"></p>
         </section>
@@ -402,19 +602,19 @@
                                 <div id="detail-price" class="text-xl font-bold text-slate-900">$--.--</div>
                                 <div id="detail-change" class="text-xs font-semibold text-emerald-600">--%</div>
                             </div>
-                            <button onclick="closeDetailSection()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                            <button onclick="closeDetailSection()" aria-label="Close stock details" class="m3-icon-button">
                                 <i data-lucide="x" class="w-5 h-5"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- Tab navigation -->
-                    <div class="flex border-b border-slate-200 space-x-6">
-                        <button onclick="switchTab('chart')" id="tab-btn-chart" class="pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-2">
+                    <div role="tablist" aria-label="Stock detail views" class="flex border-b border-slate-200 space-x-6">
+                        <button role="tab" aria-selected="true" onclick="switchTab('chart')" id="tab-btn-chart" class="pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-2">
                             <i data-lucide="line-chart" class="w-4 h-4"></i>
                             <span>Price Chart & Indicators</span>
                         </button>
-                        <button onclick="switchTab('ai')" id="tab-btn-ai" class="pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-2">
+                        <button role="tab" aria-selected="false" onclick="switchTab('ai')" id="tab-btn-ai" class="pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-2">
                             <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
                             <span>Gemini Investment Agent</span>
                         </button>
@@ -503,7 +703,7 @@
                             <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
                             <span>Available Stocks</span>
                         </h2>
-                        <button onclick="openAddStockModal()" class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors">
+                        <button onclick="openAddStockModal()" aria-label="Add stock" class="m3-icon-button m3-icon-button--accent">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -515,14 +715,14 @@
                 <div id="sidebar-stock-list" class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar"></div>
                 <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-500 flex justify-between items-center">
                     <span>Stored in Neon Database</span>
-                    <button onclick="resetDefaultStocks()" class="text-blue-600 hover:underline font-medium">Reset Defaults</button>
+                    <button onclick="resetDefaultStocks()" class="m3-text-button">Reset defaults</button>
                 </div>
             </aside>
         </div>
     </div>
 
     <div id="stock-panel-backdrop" class="mobile-panel-backdrop" onclick="closeStockPanel()"></div>
-    <button id="open-stocks-button" type="button" onclick="openStockPanel()" class="mobile-stocks-button px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl">
+    <button id="open-stocks-button" type="button" onclick="openStockPanel()" class="mobile-stocks-button m3-fab">
         <i data-lucide="layers" class="w-5 h-5"></i>
         <span>Stocks</span>
     </button>
@@ -533,8 +733,8 @@
             <p id="pwa-install-message" class="text-xs text-slate-300 mt-0.5">Add it to your home screen for quick access.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-            <button id="pwa-install-button" type="button" class="hidden px-3 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-semibold">Install</button>
-            <button type="button" onclick="dismissPwaBanner()" class="p-2 text-slate-300 hover:text-white" aria-label="Dismiss install prompt">
+            <button id="pwa-install-button" type="button" class="hidden m3-button m3-button--primary">Install</button>
+            <button type="button" onclick="dismissPwaBanner()" class="m3-icon-button m3-icon-button--on-dark" aria-label="Dismiss install prompt">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
@@ -548,7 +748,7 @@
                     <i data-lucide="settings" class="w-5 h-5 text-blue-600"></i>
                     <span>API Settings</span>
                 </h3>
-                <button onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-600">
+                <button onclick="closeConfigModal()" class="m3-icon-button" aria-label="Close API settings">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -559,8 +759,8 @@
                 </div>
             </div>
             <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200">
-                <button onclick="closeConfigModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-                <button onclick="saveConfigModal()" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm">Save Changes</button>
+                <button onclick="closeConfigModal()" class="m3-button m3-button--outlined">Cancel</button>
+                <button onclick="saveConfigModal()" class="m3-button m3-button--primary">Save changes</button>
             </div>
         </div>
     </div>
@@ -570,7 +770,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3">
                 <h3 class="text-base font-bold text-slate-900">Add Stock</h3>
-                <button onclick="closeAddStockModal()" class="text-slate-400 hover:text-slate-600" aria-label="Close add stock dialog">
+                <button onclick="closeAddStockModal()" class="m3-icon-button" aria-label="Close add stock dialog">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -585,8 +785,8 @@
                 </div>
             </div>
             <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200">
-                <button onclick="closeAddStockModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-                <button onclick="saveAddStockModal()" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Add Stock</button>
+                <button onclick="closeAddStockModal()" class="m3-button m3-button--outlined">Cancel</button>
+                <button onclick="saveAddStockModal()" class="m3-button m3-button--primary">Add stock</button>
             </div>
         </div>
     </div>
@@ -596,7 +796,7 @@
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3">
                 <h3 class="text-base font-bold text-slate-900">Cloudflare API Guide</h3>
-                <button onclick="closeBackendGuideModal()" class="text-slate-400 hover:text-slate-600" aria-label="Close API guide">
+                <button onclick="closeBackendGuideModal()" class="m3-icon-button" aria-label="Close API guide">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -610,7 +810,7 @@
                 <p>Configure the deployed Worker base URL in API Settings.</p>
             </div>
             <div class="flex justify-end pt-3 border-t border-slate-200">
-                <button onclick="closeBackendGuideModal()" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Got it</button>
+                <button onclick="closeBackendGuideModal()" class="m3-button m3-button--primary">Got it</button>
             </div>
         </div>
     </div>
@@ -727,20 +927,14 @@
             container.innerHTML = filtered.map(stock => {
                 const isSelected = selectedStocks.includes(stock.symbol);
                 return `
-                    <div onclick="toggleStockSelection('${stock.symbol}')" class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all border ${isSelected ? 'bg-blue-50 border-blue-200 text-blue-900 font-semibold' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'}">
-                        <div class="flex items-center space-x-2.5">
-                            <div class="w-8 h-8 rounded-lg ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center text-xs font-bold">
-                                ${stock.symbol}
-                        </div>
-                        <div class="text-left overflow-hidden">
-                            <div class="text-xs font-bold truncate max-w-[140px]">${stock.symbol}</div>
-                            <div class="text-[10px] text-slate-400 truncate max-w-[140px]">${stock.name}</div>
-                        </div>
-                    </div>
-                    <input type="checkbox" ${isSelected ? 'checked' : ''} class="rounded text-blue-600 focus:ring-blue-500 w-4 h-4 pointer-events-none">
-                </div>
+                    <button type="button" onclick="toggleStockSelection('${stock.symbol}')" aria-pressed="${isSelected}" class="stock-option ${isSelected ? 'is-selected' : ''}">
+                        <span class="stock-option__ticker">${stock.symbol}</span>
+                        <div class="stock-option__company"><span class="sr-only">${stock.symbol}</span><span class="stock-option__name">${stock.name}</span></div>
+                        <span class="stock-option__check" aria-hidden="true"><i data-lucide="check" class="w-4 h-4"></i></span>
+                    </button>
             `;
             }).join('');
+            lucide.createIcons();
         }
 
         function filterStockList() { renderStockList(); }
@@ -956,11 +1150,15 @@
                 aiTab.classList.add('hidden');
                 btnChart.className = 'pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-2';
                 btnAi.className = 'pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-2';
+                btnChart.setAttribute('aria-selected', 'true');
+                btnAi.setAttribute('aria-selected', 'false');
             } else {
                 chartTab.classList.add('hidden');
                 aiTab.classList.remove('hidden');
                 btnAi.className = 'pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-2';
                 btnChart.className = 'pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-2';
+                btnAi.setAttribute('aria-selected', 'true');
+                btnChart.setAttribute('aria-selected', 'false');
             }
         }
 

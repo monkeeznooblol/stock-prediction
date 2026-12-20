@@ -33,14 +33,9 @@ function setMode(nextMode) {
   mode = nextMode;
   const signingUp = mode === "signup";
   submitButton.textContent = signingUp ? "Create account" : "Sign in";
-  passwordInput.autocomplete = signingUp ? "new-password" : "current-password";
-
-  signinTab.className = signingUp
-    ? "px-3 py-2 text-sm font-medium text-slate-500 rounded-md"
-    : "px-3 py-2 text-sm font-semibold bg-white text-slate-900 rounded-md shadow-sm";
-  signupTab.className = signingUp
-    ? "px-3 py-2 text-sm font-semibold bg-white text-slate-900 rounded-md shadow-sm"
-    : "px-3 py-2 text-sm font-medium text-slate-500 rounded-md";
+  passwordInput.setAttribute("autocomplete", signingUp ? "new-password" : "current-password");
+  signinTab.active = !signingUp;
+  signupTab.active = signingUp;
   setStatus("");
 }
 

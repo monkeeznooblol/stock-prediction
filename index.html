@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#f6f7fb">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Equity AI">
@@ -17,6 +17,15 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {"imports":{"@material/web/":"https://esm.sh/@material/web@2.3.0/"}}
+    </script>
+    <script type="module">
+        import '@material/web/button/filled-button.js';
+        import '@material/web/button/filled-tonal-button.js';
+        import '@material/web/button/outlined-button.js';
+        import '@material/web/button/icon-button.js';
+    </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M14 42l9-9 8 7 18-20' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <style>
         body { font-family: 'Inter', sans-serif; }
@@ -68,6 +77,203 @@
             #auth-gate { padding: 16px; }
         }
     </style>
+    <style>
+        :root {
+            color-scheme: light;
+            --md-sys-color-primary: #465d91;
+            --md-sys-color-on-primary: #ffffff;
+            --md-sys-color-primary-container: #d9e2ff;
+            --md-sys-color-on-primary-container: #304777;
+            --md-sys-color-secondary: #586174;
+            --md-sys-color-secondary-container: #dce2f9;
+            --md-sys-color-surface: #fbf9ff;
+            --md-sys-color-surface-container-lowest: #ffffff;
+            --md-sys-color-surface-container-low: #f5f3fa;
+            --md-sys-color-surface-container: #efedf4;
+            --md-sys-color-surface-container-high: #e9e7ef;
+            --md-sys-color-outline: #777d8e;
+            --md-sys-color-outline-variant: #c5c6d2;
+            --md-sys-color-on-surface: #191b23;
+            --md-sys-color-on-surface-variant: #444752;
+            --md-sys-color-error: #ba1a1a;
+            --app-canvas: #f6f7fb;
+            --app-surface: #ffffff;
+            --app-ink: #191b23;
+            --app-muted: #656b78;
+            --app-outline: #e2e5ed;
+            --app-primary: #465d91;
+            --app-primary-soft: #e9edfa;
+            --app-success: #16794b;
+            --app-success-soft: #e2f4e9;
+            --app-danger: #ba3e45;
+            --app-danger-soft: #fbe9e9;
+            --app-shadow-1: 0 1px 2px rgb(34 43 69 / 5%), 0 4px 14px rgb(34 43 69 / 4%);
+            --app-shadow-2: 0 12px 32px rgb(34 43 69 / 12%);
+        }
+
+        html { background: var(--app-canvas); }
+        body { font-family: 'Inter', sans-serif; background: var(--app-canvas) !important; color: var(--app-ink) !important; }
+        button, input { font: inherit; }
+        button:focus-visible, input:focus-visible { outline: 3px solid #879bd0; outline-offset: 2px; }
+        ::selection { background: #d9e2ff; color: #23385f; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5cad7; border-radius: 999px; }
+
+        #dashboard-header {
+            min-height: 76px;
+            padding: 12px 28px;
+            background: rgb(251 249 255 / 94%) !important;
+            border-color: var(--app-outline) !important;
+            box-shadow: 0 1px 0 rgb(34 43 69 / 3%) !important;
+            backdrop-filter: blur(18px);
+        }
+        #dashboard-header > div:first-child > div:first-child,
+        #auth-gate section > div:first-child > div:first-child {
+            background: linear-gradient(145deg, #586fa4, #394f80) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 6px 16px rgb(70 93 145 / 22%) !important;
+        }
+        #dashboard-header h1 { color: var(--app-ink) !important; letter-spacing: -0.035em; }
+        #dashboard-header .header-copy { color: var(--app-muted) !important; }
+        #dashboard-app { background: var(--app-canvas); }
+        #dashboard-layout { min-height: calc(100dvh - 76px); }
+        #dashboard-layout > main { padding: 28px; gap: 24px; }
+
+        #dashboard-layout > main > div:first-child {
+            position: relative;
+            overflow: hidden;
+            min-height: 138px;
+            padding: 28px 30px;
+            border: 1px solid #e0e5f0 !important;
+            border-radius: 24px !important;
+            background: linear-gradient(115deg, #fff 0%, #fff 58%, #f0f3fc 100%) !important;
+            box-shadow: var(--app-shadow-1) !important;
+        }
+        #dashboard-layout > main > div:first-child::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            right: 12%;
+            top: -135px;
+            border: 1px solid rgb(70 93 145 / 9%);
+            border-radius: 50%;
+            box-shadow: 0 0 0 24px rgb(70 93 145 / 3%), 0 0 0 50px rgb(70 93 145 / 2%);
+            pointer-events: none;
+        }
+        #dashboard-layout > main > div:first-child h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -0.04em; color: var(--app-ink) !important; }
+        #dashboard-layout > main > div:first-child p { max-width: 650px; line-height: 1.65; color: var(--app-muted) !important; }
+        #selected-count-badge { border: 0 !important; border-radius: 999px !important; background: var(--app-primary-soft) !important; color: #394f80 !important; padding: 8px 13px !important; }
+
+        md-filled-button, md-filled-tonal-button, md-outlined-button {
+            --md-filled-button-container-shape: 999px;
+            --md-filled-button-label-text-font: 'Inter', sans-serif;
+            --md-filled-button-label-text-size: 0.875rem;
+            --md-filled-button-label-text-weight: 600;
+            --md-filled-button-container-color: var(--app-primary);
+            --md-filled-button-label-text-color: #fff;
+            --md-filled-tonal-button-container-shape: 999px;
+            --md-filled-tonal-button-container-color: var(--app-primary-soft);
+            --md-filled-tonal-button-label-text-color: #354c7c;
+            --md-outlined-button-container-shape: 999px;
+            --md-outlined-button-outline-color: var(--app-outline);
+            --md-outlined-button-label-text-color: #35415a;
+            --md-outlined-button-label-text-font: 'Inter', sans-serif;
+            --md-outlined-button-label-text-weight: 600;
+            min-height: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        md-icon-button {
+            --md-icon-button-icon-color: var(--app-muted);
+            --md-icon-button-state-layer-shape: 999px;
+        }
+        md-filled-button [slot="icon"], md-filled-tonal-button [slot="icon"], md-outlined-button [slot="icon"] { display: inline-flex; align-items: center; }
+
+        #stock-cards-container { gap: 16px; }
+        #stock-cards-container > div {
+            min-height: 176px;
+            padding: 20px !important;
+            border: 1px solid var(--app-outline) !important;
+            border-radius: 20px !important;
+            box-shadow: var(--app-shadow-1) !important;
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease !important;
+        }
+        #stock-cards-container > div:hover { transform: translateY(-2px); border-color: #aab8df !important; box-shadow: 0 8px 22px rgb(34 43 69 / 9%) !important; }
+        #stock-cards-container > div h4 { letter-spacing: -0.02em; }
+        #stock-cards-container > div .bg-slate-100 { background: var(--app-primary-soft) !important; color: #354c7c !important; border-radius: 8px !important; }
+        #stock-cards-container > div .bg-emerald-50 { background: var(--app-success-soft) !important; color: var(--app-success) !important; border-radius: 999px !important; }
+        #stock-cards-container > div .bg-rose-50 { background: var(--app-danger-soft) !important; color: var(--app-danger) !important; border-radius: 999px !important; }
+        #empty-cards-state, #stock-detail-section { border-color: var(--app-outline) !important; border-radius: 24px !important; box-shadow: var(--app-shadow-1) !important; }
+        #empty-cards-state { min-height: 260px; }
+        #stock-detail-section { padding: 26px !important; }
+        #detail-ticker-icon { background: var(--app-primary-soft) !important; color: #354c7c !important; border-radius: 16px !important; box-shadow: none !important; }
+        #detail-exchange { background: var(--app-primary-soft) !important; color: #354c7c !important; border-radius: 999px !important; }
+        #tab-btn-chart, #tab-btn-ai { padding: 12px 4px !important; border-bottom-width: 2px !important; }
+        #tab-btn-chart.border-blue-600, #tab-btn-ai.border-blue-600 { color: var(--app-primary) !important; border-color: var(--app-primary) !important; }
+        #tab-content-chart .bg-slate-50, #tab-content-ai .bg-slate-50 { background: #f7f8fc !important; border-color: var(--app-outline) !important; border-radius: 18px !important; }
+
+        #stock-panel {
+            width: 328px;
+            background: #fbfaff !important;
+            border-color: var(--app-outline) !important;
+            box-shadow: -8px 0 24px rgb(34 43 69 / 3%) !important;
+        }
+        #stock-panel > div:first-child { padding: 20px !important; border-color: var(--app-outline) !important; }
+        #stock-panel h2 { color: var(--app-ink) !important; font-size: 0.75rem !important; letter-spacing: 0.09em !important; }
+        #stock-search-input, #gate-email, #gate-password, #config-api-base-url, #add-stock-symbol, #add-stock-name {
+            min-height: 46px;
+            padding: 11px 14px !important;
+            border: 1px solid var(--app-outline) !important;
+            border-radius: 12px !important;
+            background: #fff !important;
+            color: var(--app-ink) !important;
+            box-shadow: none !important;
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+        #stock-search-input { padding-left: 38px !important; background: #f3f4f8 !important; }
+        #stock-search-input:focus, #gate-email:focus, #gate-password:focus, #config-api-base-url:focus, #add-stock-symbol:focus, #add-stock-name:focus { border-color: #647caf !important; box-shadow: 0 0 0 3px rgb(70 93 145 / 13%) !important; outline: 0; }
+        #sidebar-stock-list { padding: 14px !important; }
+        #sidebar-stock-list > div[onclick] {
+            min-height: 62px;
+            margin-bottom: 7px;
+            padding: 10px 12px !important;
+            border: 1px solid transparent !important;
+            border-radius: 16px !important;
+            transition: background 150ms ease, border-color 150ms ease;
+        }
+        #sidebar-stock-list > div[onclick]:hover { background: #f2f4fa !important; }
+        #sidebar-stock-list > div[onclick].bg-blue-50 { background: var(--app-primary-soft) !important; border-color: #d7def1 !important; color: #2f4676 !important; }
+        #sidebar-stock-list > div[onclick] > div > div:first-child { border-radius: 11px !important; }
+        #stock-panel > div:last-child { background: #f4f3f8 !important; border-color: var(--app-outline) !important; padding: 16px 20px !important; }
+
+        #auth-gate { background: radial-gradient(ellipse at 50% 20%, #edf1fc 0, var(--app-canvas) 52%) !important; }
+        #auth-gate section { padding: 34px !important; border: 1px solid var(--app-outline) !important; border-radius: 28px !important; box-shadow: var(--app-shadow-2) !important; }
+        #auth-gate h1 { letter-spacing: -0.035em; }
+        #gate-signin-tab, #gate-signup-tab { border-radius: 999px !important; }
+        #config-modal, #add-stock-modal, #backend-guide-modal { background: rgb(20 24 35 / 42%) !important; backdrop-filter: blur(6px); }
+        #config-modal > div, #add-stock-modal > div, #backend-guide-modal > div { border-color: var(--app-outline) !important; border-radius: 24px !important; box-shadow: var(--app-shadow-2) !important; }
+        #pwa-install-banner { border-radius: 20px !important; box-shadow: var(--app-shadow-2) !important; }
+        #toast-container > div { border-radius: 16px !important; box-shadow: var(--app-shadow-2) !important; }
+        .mobile-stocks-button { border-radius: 999px !important; }
+
+        @media (max-width: 767px) {
+            #dashboard-header { min-height: 64px; padding: 9px 14px; }
+            #dashboard-layout > main { padding: 16px; padding-bottom: 88px; gap: 16px; }
+            #dashboard-layout > main > div:first-child { min-height: 0; padding: 20px !important; border-radius: 20px !important; }
+            #dashboard-layout > main > div:first-child::after { right: -70px; opacity: 0.65; }
+            #dashboard-layout > main > div:first-child > div:last-child { align-items: flex-start; flex-wrap: wrap; }
+            #stock-cards-container { gap: 12px; }
+            #stock-detail-section { padding: 18px !important; }
+            #stock-panel { width: 100%; height: 78dvh; border-radius: 24px 24px 0 0; box-shadow: 0 -12px 36px rgb(34 43 69 / 15%) !important; }
+            .mobile-stocks-button { bottom: 18px; left: 16px; box-shadow: 0 8px 20px rgb(70 93 145 / 28%) !important; }
+            #auth-gate section { padding: 26px !important; border-radius: 24px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
+    </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -98,14 +304,14 @@
         </div>
 
         <div class="header-actions flex items-center space-x-3">
-            <button onclick="openConfigModal()" class="header-action flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
-                <i data-lucide="key" class="w-4 h-4 text-slate-500"></i>
+            <md-outlined-button onclick="openConfigModal()" class="header-action">
+                <i slot="icon" data-lucide="key" class="w-4 h-4"></i>
                 <span class="header-action-text">API Settings</span>
-            </button>
-            <button onclick="openBackendGuideModal()" class="header-action flex items-center space-x-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-lg transition-colors border border-blue-200">
-                <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i>
+            </md-outlined-button>
+            <md-filled-tonal-button onclick="openBackendGuideModal()" class="header-action">
+                <i slot="icon" data-lucide="cpu" class="w-4 h-4"></i>
                 <span class="header-action-text">API Guide</span>
-            </button>
+            </md-filled-tonal-button>
             <button id="auth-sign-out-button" class="header-action flex items-center space-x-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-200">
                 <i data-lucide="log-out" class="w-4 h-4 text-slate-500"></i>
                 <span class="header-action-text">Sign out</span>
@@ -159,10 +365,10 @@
                     </div>
                     <div class="flex items-center space-x-3">
                         <span id="selected-count-badge" class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full border border-blue-200">0 Stocks Selected</span>
-                        <button onclick="loadStockData(true)" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm flex items-center space-x-2">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <md-filled-button onclick="loadStockData(true)">
+                            <i slot="icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
                             <span>Refresh Market Data</span>
-                        </button>
+                        </md-filled-button>
                     </div>
                 </div>
 
@@ -248,10 +454,10 @@
                                         </div>
                                     </div>
                                 </div>
-                                <button onclick="switchTab('ai'); triggerAiAgent();" class="mt-4 w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center space-x-2 shadow-sm">
-                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <md-filled-button onclick="switchTab('ai'); triggerAiAgent();" class="mt-4 w-full">
+                                    <i slot="icon" data-lucide="sparkles" class="w-4 h-4"></i>
                                     <span>Run Gemini Analysis</span>
-                                </button>
+                                </md-filled-button>
                             </div>
                         </div>
                     </div>
@@ -263,10 +469,10 @@
                                 <h4 class="text-sm font-semibold text-slate-900">Equity Research Director Agent Output</h4>
                                 <p class="text-xs text-slate-500">Combines technical and fundamental analysis through the Cloudflare API</p>
                             </div>
-                            <button onclick="triggerAiAgent()" id="run-agent-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm flex items-center space-x-2">
-                                <i data-lucide="play" class="w-4 h-4"></i>
+                            <md-filled-button onclick="triggerAiAgent()" id="run-agent-btn">
+                                <i slot="icon" data-lucide="play" class="w-4 h-4"></i>
                                 <span>Generate AI Report</span>
-                            </button>
+                            </md-filled-button>
                         </div>
 
                         <div id="ai-loader" class="hidden flex-col items-center justify-center py-16 bg-slate-50 border border-slate-200 rounded-xl">

@@ -28,8 +28,9 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background:#aeb2bd; border:2px solid #f1f3fa; border-radius:8px; }
         .stock-list-item { --md-list-item-one-line-container-height:64px; --md-list-item-two-line-container-height:72px; border-radius:12px; margin-block:4px; }
         .stock-avatar { width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:#d9e2ff; color:#001a41; font-size:11px; font-weight:700; }
-        .stock-card { min-height:156px; cursor:pointer; --md-outlined-card-outline-color:#c4c6d0; transition:box-shadow 180ms ease, border-color 180ms ease; }
+        .stock-card { min-height:156px; cursor:pointer; background:#ffffff; --md-outlined-card-container-color:#ffffff; --md-outlined-card-outline-color:#c4c6d0; transition:box-shadow 180ms ease, border-color 180ms ease; }
         .stock-card:hover { --md-outlined-card-outline-color:#315da8; box-shadow:0 2px 8px #191c201c; }
+        .stock-ticker-badge { display:inline-flex; align-items:center; min-height:24px; padding:2px 10px; border-radius:8px; background:#eef1f8; color:#44474f; white-space:nowrap; }
         #stock-detail-section,#empty-cards-state,#tab-content-chart .bg-slate-50,#tab-content-ai .bg-slate-50 { border-radius:16px; }
         #selected-count-badge { --md-assist-chip-container-color:#d9e2ff; --md-assist-chip-label-text-color:#001a41; }
         #detail-exchange { --md-assist-chip-container-color:#eef1f8; --md-assist-chip-label-text-color:#44474f; }
@@ -521,7 +522,7 @@
                         <div class="flex justify-between items-start">
                             <div>
                                 <div class="flex items-center space-x-2">
-                                    <span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-600 rounded">${symbol}</span>
+                                    <span class="stock-ticker-badge text-xs font-semibold">${symbol}</span>
                                     ${data.tradeDate ? `<span class="text-[10px] text-slate-400 font-medium">${data.tradeDate}</span>` : ''}
                                 </div>
                                 <h4 class="text-base font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">${escapeHtml(getCompanyName(symbol))}</h4>
